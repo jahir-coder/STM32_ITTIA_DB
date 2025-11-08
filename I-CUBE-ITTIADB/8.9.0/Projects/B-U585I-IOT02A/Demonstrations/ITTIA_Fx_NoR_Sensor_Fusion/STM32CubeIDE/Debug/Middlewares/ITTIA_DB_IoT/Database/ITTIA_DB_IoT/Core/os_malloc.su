@@ -1,0 +1,12 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:305:1:_db_set_memory	32	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:330:1:os_mem_init	4	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:337:1:os_mem_done	8	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:355:5:_db_get_mem_statistics	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:368:5:_db_get_final_mem_statistics	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:401:6:_db_mem_dump	8	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:455:8:_db_malloc	48	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:507:8:_db_realloc	56	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:580:6:_db_free	40	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:644:8:_db_memdup	48	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:723:8:db_hmalloc	24	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c:760:5:db_hfree	16	static

@@ -1,0 +1,3 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_atomic.c:102:5:os_atomic_init	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_atomic.c:123:5:os_atomic_done	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_atomic.c:239:1:os_atomic_cas_ptr	32	static

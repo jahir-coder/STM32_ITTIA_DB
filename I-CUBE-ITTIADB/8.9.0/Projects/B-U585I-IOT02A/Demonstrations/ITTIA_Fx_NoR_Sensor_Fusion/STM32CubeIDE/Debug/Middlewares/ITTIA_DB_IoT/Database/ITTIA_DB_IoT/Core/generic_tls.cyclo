@@ -1,0 +1,4 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_tls.c:43:15:os_tls_init	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_tls.c:55:15:os_tls_destroy	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_tls.c:69:15:os_tls_set	4
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_tls.c:94:15:os_tls_get	4

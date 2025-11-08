@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.3. Shared Access &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="4. Database Engines" href="../../storage-engines/index.html" />
+    <link rel="prev" title="3.2.5. HTAP Queries" href="../industrial-drill-use-case/htap-queries.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="../industrial-drill-use-case/htap-queries.html" title="3.2.5. HTAP Queries"
+             accesskey="P">previous</a>
+           |
+          <a href="../../storage-engines/index.html" title="4. Database Engines"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="shared-access">
+<span id="freertos-mvcc-api"></span><h1><span class="section-number">3.3. </span>Shared Access<a class="headerlink" href="#shared-access" title="Permalink to this headline">¶</a></h1>
+<p>The following tutorial demonstrates how to utilize shared access to a database through
+table cursors on FreeRTOS with ITTIA DB IoT. ITTIA’s shared access model provides the
+capabilities of Multi Version Concurrency Control (MVCC), safe and concurrent access to
+the database through materialized views for each thread.</p>
+<div class="section" id="spawning-threads-with-freertos">
+<h2><span class="section-number">3.3.1. </span>Spawning threads with FreeRTOS<a class="headerlink" href="#spawning-threads-with-freertos" title="Permalink to this headline">¶</a></h2>
+<p>The following code shows how to create 2 threads for reading and writing to a database with FreeRTOS.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cm">/* FreeRTOS kernel includes. */</span>
+<span class="cp">#include</span> <span class="cpf">&quot;FreeRTOS.h&quot;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&quot;semphr.h&quot;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&quot;task.h&quot;</span><span class="cp"></span>
+
+<span class="n">SemaphoreHandle_t</span> <span class="n">preload_semaphore</span><span class="p">;</span>
+
+<span class="kt">int</span> <span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">const</span> <span class="n">TickType_t</span> <span class="n">xTimerPeriod</span> <span class="o">=</span> <span class="n">mainTIMER_SEND_FREQUENCY_MS</span><span class="p">;</span>
+
+    <span class="n">prvInitialiseHeap</span><span class="p">();</span>
+
+    <span class="cm">/* Initialize ITTIA DB SQL library before FreeRTOS scheduler is started */</span>
+    <span class="n">db_init_ex</span><span class="p">(</span><span class="n">DB_API_VER</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+    <span class="cm">/* Create the queue. */</span>
+    <span class="n">xQueue</span> <span class="o">=</span> <span class="n">xQueueCreate</span><span class="p">(</span><span class="n">mainQUEUE_LENGTH</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">));</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">xQueue</span> <span class="o">!=</span> <span class="nb">NULL</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="cm">/* Create Reader-Writer mutex. */</span>
+        <span class="n">preload_semaphore</span> <span class="o">=</span> <span class="n">xSemaphoreCreateBinary</span><span class="p">();</span>
+
+        <span class="n">xTaskCreate</span><span class="p">(</span><span class="n">prvDatabaseWriterTask</span><span class="p">,</span> <span class="s">&quot;Writer&quot;</span><span class="p">,</span> <span class="n">configMINIMAL_STACK_SIZE</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="n">mainQUEUE_SEND_TASK_PRIORITY</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+        <span class="n">xTaskCreate</span><span class="p">(</span><span class="n">prvDatabaseReaderTask</span><span class="p">,</span> <span class="s">&quot;Reader&quot;</span><span class="p">,</span> <span class="n">configMINIMAL_STACK_SIZE</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="n">mainQUEUE_SEND_TASK_PRIORITY</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+        <span class="cm">/* Start the tasks and timer running. */</span>
+        <span class="n">vTaskStartScheduler</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="connecting-to-ittia-db-with-freertos">
+<h2><span class="section-number">3.3.2. </span>Connecting to ITTIA DB with FreeRTOS<a class="headerlink" href="#connecting-to-ittia-db-with-freertos" title="Permalink to this headline">¶</a></h2>
+<p>The following code block demonstrates how to create and connect to a database from a FreeRTOS task using ITTIA DB.
+This task creates a database and prepopulates it with data, before applying continuous updates on the database.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span> <span class="kt">void</span> <span class="n">prvDatabaseWriterTask</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span> <span class="n">pvParameters</span><span class="p">)</span>
+<span class="p">{</span>
+
+<span class="k">static</span> <span class="kt">uint32_t</span> <span class="n">page_cache</span><span class="p">[</span><span class="n">kDbCacheSize</span> <span class="o">/</span> <span class="k">sizeof</span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)];</span>
+
+    <span class="n">db_t</span> <span class="n">database</span><span class="p">;</span>
+    <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+
+    <span class="cm">/* Create database */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_open_iot_file_storage</span><span class="p">(</span><span class="n">kDbFile</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="n">DB_CREATE_OR_OVERWRITE</span><span class="p">,</span> <span class="n">kDbPageSize</span><span class="p">,</span> <span class="n">page_cache</span><span class="p">,</span> <span class="k">sizeof</span> <span class="n">page_cache</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">status</span> <span class="o">!=</span> <span class="n">DB_NOERROR</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Error creating database file: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">status</span><span class="p">);</span>
+        <span class="n">vAssertCalled</span><span class="p">(</span><span class="n">__LINE__</span><span class="p">,</span> <span class="n">__FILE__</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Connect to database */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">database</span><span class="p">,</span> <span class="n">kDbFile</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">status</span> <span class="o">!=</span> <span class="n">DB_NOERROR</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Error opening database from writer: %d&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">get_db_error</span><span class="p">());</span>
+    <span class="p">}</span>
+
+    <span class="n">prepopulate</span><span class="p">(</span><span class="n">database</span><span class="p">);</span>
+    <span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">preload_semaphore</span><span class="p">);</span>
+
+    <span class="k">for</span> <span class="p">(;;</span> <span class="p">)</span>
+    <span class="p">{</span>
+        <span class="cm">/* Update each row in the table by index seek. */</span>
+        <span class="n">update_table</span><span class="p">(</span><span class="n">database</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The following code block demonstrates how to connect from another FreeRTOS task for reading from the database.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">static</span> <span class="kt">void</span> <span class="n">prvDatabaseReaderTask</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span> <span class="n">pvParameters</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">xSemaphoreTake</span><span class="p">(</span><span class="n">preload_semaphore</span><span class="p">,</span> <span class="n">portMAX_DELAY</span><span class="p">);</span>
+
+    <span class="n">db_t</span> <span class="n">database</span><span class="p">;</span>
+    <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+
+    <span class="cm">/* Open database for periodic reads */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">database</span><span class="p">,</span> <span class="n">kDbFile</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">status</span> <span class="o">!=</span> <span class="n">DB_NOERROR</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Error opening database from writer: %d&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">get_db_error</span><span class="p">());</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="p">(;;</span> <span class="p">)</span>
+    <span class="p">{</span>
+        <span class="cm">/* Table scan: iterate over all rows in unspecified order. */</span>
+        <span class="n">read</span><span class="p">(</span><span class="n">database</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="multi-version-concurrency-control">
+<h2><span class="section-number">3.3.3. </span>Multi Version Concurrency Control<a class="headerlink" href="#multi-version-concurrency-control" title="Permalink to this headline">¶</a></h2>
+<p>The following piece of code shows how to perform table updates through MVCC,
+using a repeatable read isolation level.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span> <span class="nf">update_table</span><span class="p">(</span><span class="n">db_t</span> <span class="n">database</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="n">db_cursor_t</span> <span class="n">t_ordered_cursor</span><span class="p">;</span>
+    <span class="n">db_row_t</span> <span class="n">t_row</span><span class="p">;</span>
+    <span class="n">db_table_cursor_t</span> <span class="n">ordered_cursor_def</span><span class="p">;</span>
+    <span class="kt">time_t</span> <span class="n">start</span><span class="p">;</span>
+
+    <span class="cm">/* Bind database fields to local variables. */</span>
+    <span class="kt">uint32_t</span> <span class="n">id</span><span class="p">;</span>
+    <span class="kt">int32_t</span> <span class="n">n</span><span class="p">;</span>
+    <span class="kt">char</span> <span class="n">s</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
+
+    <span class="n">db_bind_t</span> <span class="n">t_binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">T_ID</span><span class="p">,</span> <span class="n">DB_VARTYPE_UINT32</span><span class="p">,</span>  <span class="n">id</span><span class="p">),</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">T_N</span><span class="p">,</span>  <span class="n">DB_VARTYPE_SINT32</span><span class="p">,</span>  <span class="n">n</span><span class="p">),</span>
+        <span class="n">DB_BIND_STR</span><span class="p">(</span><span class="n">T_S</span><span class="p">,</span>  <span class="n">DB_VARTYPE_UTF8STR</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="p">};</span>
+
+    <span class="n">t_row</span> <span class="o">=</span> <span class="n">db_alloc_row</span><span class="p">(</span><span class="n">t_binds</span><span class="p">,</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">t_binds</span><span class="p">));</span>
+
+    <span class="cm">/* Configure transactions. */</span>
+    <span class="n">db_set_tx_default</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="n">DB_LAZY_COMPLETION</span> <span class="o">|</span> <span class="n">DB_REPEATABLE_READ</span><span class="p">);</span>
+
+    <span class="cm">/* Open table cursor ordered by the fields in the ID index. */</span>
+    <span class="n">db_table_cursor_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ordered_cursor_def</span><span class="p">);</span>
+    <span class="n">ordered_cursor_def</span><span class="p">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index_t_id</span><span class="p">.</span><span class="n">index_name</span><span class="p">;</span>
+    <span class="n">ordered_cursor_def</span><span class="p">.</span><span class="n">flags</span> <span class="o">=</span> <span class="n">DB_CAN_MODIFY</span><span class="p">;</span>
+    <span class="n">t_ordered_cursor</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="n">table_t</span><span class="p">.</span><span class="n">table_name</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ordered_cursor_def</span><span class="p">);</span>
+    <span class="n">db_table_cursor_destroy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ordered_cursor_def</span><span class="p">);</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Start update of %d table rows</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">ROW_COUNT</span><span class="p">);</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">milliseconds</span><span class="p">();</span>
+    <span class="n">db_begin_tx</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">ROW_COUNT</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+
+        <span class="n">id</span> <span class="o">=</span> <span class="n">GENERATE_ID</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+        <span class="n">db_seek</span><span class="p">(</span><span class="n">t_ordered_cursor</span><span class="p">,</span> <span class="n">DB_SEEK_EQUAL</span><span class="p">,</span> <span class="n">t_row</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db_fetch</span><span class="p">(</span><span class="n">t_ordered_cursor</span><span class="p">,</span> <span class="n">t_row</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">))</span> <span class="p">{</span>
+            <span class="n">dbstatus_t</span> <span class="n">error</span><span class="p">;</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">get_db_error</span><span class="p">();</span>
+            <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Error inserting data %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="o">-</span><span class="n">n</span><span class="p">;</span>
+        <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="sc">&#39;\x30&#39;</span><span class="p">;</span>
+        <span class="n">db_update</span><span class="p">(</span><span class="n">t_ordered_cursor</span><span class="p">,</span> <span class="n">t_row</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="n">db_commit_tx</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Update finished: %d milliseconds</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">milliseconds</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The following code block demonstrates how to use a table cursor to read from a table using MVCC.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span> <span class="nf">read</span><span class="p">(</span><span class="n">db_t</span> <span class="n">database</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="cm">/* Bind database fields to local variables. */</span>
+    <span class="kt">uint32_t</span> <span class="n">id</span><span class="p">;</span>
+    <span class="kt">int32_t</span> <span class="n">n</span><span class="p">;</span>
+    <span class="kt">char</span> <span class="n">s</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
+
+    <span class="n">db_bind_t</span> <span class="n">t_binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">T_ID</span><span class="p">,</span> <span class="n">DB_VARTYPE_UINT32</span><span class="p">,</span>  <span class="n">id</span><span class="p">),</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">T_N</span><span class="p">,</span>  <span class="n">DB_VARTYPE_SINT32</span><span class="p">,</span>  <span class="n">n</span><span class="p">),</span>
+        <span class="n">DB_BIND_STR</span><span class="p">(</span><span class="n">T_S</span><span class="p">,</span>  <span class="n">DB_VARTYPE_UTF8STR</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+    <span class="p">};</span>
+
+    <span class="cm">/* Define table objects for navigating table */</span>
+    <span class="n">db_cursor_t</span> <span class="n">t_cursor</span><span class="p">;</span>
+    <span class="n">db_row_t</span> <span class="n">t_row</span><span class="p">;</span>
+
+    <span class="n">t_row</span> <span class="o">=</span> <span class="n">db_alloc_row</span><span class="p">(</span><span class="n">t_binds</span><span class="p">,</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">t_binds</span><span class="p">));</span>
+
+    <span class="cm">/* Table scan: iterate over all rows in unspecified order. */</span>
+    <span class="n">db_begin_tx</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Start table scan of %d rows:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">ROW_COUNT</span><span class="p">);</span>
+
+    <span class="cm">/* Open unordered table cursor. */</span>
+    <span class="n">t_cursor</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="n">table_t</span><span class="p">.</span><span class="n">table_name</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+    <span class="kt">time_t</span> <span class="n">start</span><span class="p">;</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">milliseconds</span><span class="p">();</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">db_seek_first</span><span class="p">(</span><span class="n">t_cursor</span><span class="p">);</span> <span class="o">!</span><span class="n">db_eof</span><span class="p">(</span><span class="n">t_cursor</span><span class="p">);</span> <span class="n">db_seek_next</span><span class="p">(</span><span class="n">t_cursor</span><span class="p">))</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db_fetch</span><span class="p">(</span><span class="n">t_cursor</span><span class="p">,</span> <span class="n">t_row</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">))</span> <span class="p">{</span>
+            <span class="n">dbstatus_t</span> <span class="n">error</span><span class="p">;</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">get_db_error</span><span class="p">();</span>
+            <span class="n">printf</span><span class="p">(</span><span class="s">&quot;error reading from table cursor %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">db_commit_tx</span><span class="p">(</span><span class="n">database</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Table scan finished: %d milliseconds</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">milliseconds</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The output of both tasks can be seen below.</p>
+<div class="align-center figure align-default" id="id1">
+<a class="reference internal image-reference" href="../../_images/mvcc_table_freertos_output.png"><img alt="Shared Access API Tutorial" src="../../_images/mvcc_table_freertos_output.png" style="width: 75%;" /></a>
+<p class="caption"><span class="caption-number">Figure 3.1: </span><span class="caption-text">Shared Access API Tutorial</span><a class="headerlink" href="#id1" title="Permalink to this image">¶</a></p>
+</div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../industrial-drill-use-case/index.html">3.2. Indistrial Drill Use Case</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3.3. Shared Access</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#spawning-threads-with-freertos">3.3.1. Spawning threads with FreeRTOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connecting-to-ittia-db-with-freertos">3.3.2. Connecting to ITTIA DB with FreeRTOS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-version-concurrency-control">3.3.3. Multi Version Concurrency Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="../industrial-drill-use-case/htap-queries.html" title="3.2.5. HTAP Queries"
+              >previous</a> |
+            <a href="../../storage-engines/index.html" title="4. Database Engines"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

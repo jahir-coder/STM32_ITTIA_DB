@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<Packages DBVersion="2.0">
+    <ThirdParties>
+        <ThirdParty Name="I-CUBE-ITTIADB" Vendor="ITTIA_DB">
+            <ShortDescription>ITTIA DB IoT Database for STM32 Devices, with support for time series, relational tables, and stream processing.</ShortDescription>
+            <PackDescription InstallPath="D:\Users\User\STMCubeIDE\Packs\ITTIA_DB\I-CUBE-ITTIADB\8.8.0" Release="8.8.0" ReleaseUrl="https://www.ittia.com/download/packs/STM32/ITTIA_DB.I-CUBE-ITTIADB.8.8.0.pack" Status="New">
+                <Note Release="&#10;Release information :&#10;STM32CubeExpansion_ITTIADB V8.8.0&#10;&#10;ITTIA DB IoT Time Series Database for STM32 Devices.&#10;&#10;This version is compatible with STM32CubeMX V6.8.1&#10;&#10;Pack Restrictions :&#10;    - Restricted to processor vendor: STMicroelectronics:13&#10;    - Restricted to processor name matching: STM32*&#10;&#10;"/>
+            </PackDescription>
+        </ThirdParty>
+    </ThirdParties>
+</Packages>

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.3.2.5. Stream to Table Connectivity &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="5.4. ITTIA DB IoT Tables C API" href="../../c/index.html" />
+    <link rel="prev" title="5.3.2.4. Additional Streaming Operations" href="operations.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../../index.html">
+            <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="operations.html" title="5.3.2.4. Additional Streaming Operations"
+             accesskey="P">previous</a>
+           |
+          <a href="../../c/index.html" title="5.4. ITTIA DB IoT Tables C API"
+             accesskey="N">next</a>
+           |
+          <a href="../../../contents.html">Contents</a>
+           |
+          <a href="../../../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="stream-to-table-connectivity">
+<h1><span class="section-number">5.3.2.5. </span>Stream to Table Connectivity<a class="headerlink" href="#stream-to-table-connectivity" title="Permalink to this headline">¶</a></h1>
+<p>The current state of any stream processing node can be continuously output to
+a database table.</p>
+<p>The application must open a connection to a local database. The <cite>db_t</cite>
+connection handle will be needed to create a table output node. This
+connection should only be used in the thread that executes
+<cite>db_stream_process()</cite>.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+<span class="n">db_t</span> <span class="n">database</span><span class="p">;</span>
+
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_open_iot_file_storage</span><span class="p">(</span>
+    <span class="s2">&quot;example.ittiadb&quot;</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">DB_CREATE_OR_OVERWRITE</span><span class="p">,</span>
+    <span class="n">DB_DEF_PAGE_SIZE</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">DB_DEF_PAGE_SIZE</span> <span class="o">*</span> <span class="n">DB_DEF_BUFFER_COUNT</span><span class="p">,</span>
+    <span class="n">NULL</span><span class="p">);</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">database</span><span class="p">,</span> <span class="s2">&quot;example.ittiadb&quot;</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">NULL</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>A table output stream node writes the current state of its input node to a
+table. If the table does not exist, use the DB_CREATE_OR_OVERWRITE option to
+create it from the streaming query.</p>
+<p>Use the materialization policy to control how the input node state is written
+to the table:</p>
+<ul class="simple">
+<li><p><strong>DB_MATERIALIZE_REFRESH</strong>: Refresh table from continuous query result: materialize insert/update/delete events.</p></li>
+<li><p><strong>DB_MATERIALIZE_IN_PLACE</strong>: Perform in-place updates to table without removal: materialize insert/update events, ignore delete events.</p></li>
+<li><p><strong>DB_MATERIALIZE_APPEND</strong>: Append full history of query results to the table: append insert/update events, ignore delete events.</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+
+<span class="n">db_stream_node_t</span> <span class="n">input_node</span> <span class="o">=</span> <span class="p">...;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">db_table_output_policy_t</span> <span class="n">policy</span><span class="p">;</span>
+<span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">policy</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">sizeof</span> <span class="n">policy</span><span class="p">);</span>
+
+<span class="n">policy</span><span class="o">.</span><span class="n">materialization_policy</span> <span class="o">=</span> <span class="n">DB_MATERIALIZE_REFRESH</span><span class="p">;</span>
+
+<span class="n">db_stream_node_t</span> <span class="n">table_output_node</span><span class="p">;</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_table_output</span><span class="p">(</span>
+    <span class="o">&amp;</span><span class="n">table_output_node</span><span class="p">,</span>
+    <span class="n">input_node</span><span class="p">,</span>
+    <span class="n">database</span><span class="p">,</span>
+    <span class="s2">&quot;table1&quot;</span><span class="p">,</span>
+    <span class="n">DB_CREATE_OR_OVERWRITE</span><span class="p">,</span>
+    <span class="o">&amp;</span><span class="n">policy</span><span class="p">,</span>
+    <span class="mi">10</span><span class="p">);</span>
+
+<span class="k">while</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="o">//</span> <span class="o">...</span> <span class="n">process</span> <span class="nb">input</span> <span class="n">into</span> <span class="n">the</span> <span class="n">stream</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Each call to <cite>db_stream_process()</cite> that produces a change on the input node
+can result in an insert, update, or delete on the database table.</p>
+<p>The current table content can be accessed at any time through a table cursor
+or SQL query. Other threads can access the table table concurrently with
+multi-version concurrency control (MVCC) by first opening another database
+connection:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">In</span> <span class="n">another</span> <span class="n">thread</span> <span class="ow">or</span> <span class="n">task</span><span class="p">:</span>
+
+<span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+<span class="n">db_t</span> <span class="n">database2</span><span class="p">;</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">database2</span><span class="p">,</span> <span class="s2">&quot;example.ittiadb&quot;</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">NULL</span><span class="p">);</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">db_cursor_t</span> <span class="n">table_cursor</span><span class="p">;</span>
+    <span class="n">table_cursor</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">database2</span><span class="p">,</span> <span class="s2">&quot;table1&quot;</span><span class="p">,</span> <span class="n">NULL</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">table_cursor</span> <span class="o">==</span> <span class="n">NULL</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">get_db_error</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Before disconnecting the database connection, the application must first
+destroy any table output nodes using that connection. This is accomplished by
+freeing the stream graph. For example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">size_t</span> <span class="n">actual_mem</span><span class="p">;</span>
+<span class="n">db_stream_free_graph</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">actual_mem</span><span class="p">);</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">;</span>
+
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_disconnect</span><span class="p">(</span><span class="n">database</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../native-development/index.html">5.2. Building C API Programs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">5.3. ITTIA DB IoT C API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../c.html">5.3.1. Time Series Storage C API</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">5.3.2. IoT Stream Embedded C API</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="environment.html">5.3.2.1. Set up a Stream Processing Environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pipeline.html">5.3.2.2. Create a Streaming Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="process.html">5.3.2.3. Process the Continuous Query Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operations.html">5.3.2.4. Additional Streaming Operations</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">5.3.2.5. Stream to Table Connectivity</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../c/index.html">5.4. ITTIA DB IoT Tables C API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="operations.html" title="5.3.2.4. Additional Streaming Operations"
+              >previous</a> |
+            <a href="../../c/index.html" title="5.4. ITTIA DB IoT Tables C API"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

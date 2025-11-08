@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<IP xmlns="http://mcd.rou.st.com/modules.php?name=mcu" xmlns:ns0="http://www.w3.org/2001/XMLSchema-instance" CodeTemplate="app_I-CUBE-ITTIADB_h.ftl;app_I-CUBE-ITTIADB_c.ftl" DBVersion="V4.0" Name="I-CUBE-ITTIADB" RootFolder="Packs/ITTIA_DB/I-CUBE-ITTIADB/8.6.3/" Version="8.6.3" ns0:schemaLocation="http://mcd.rou.st.com/modules.php?name=mcu ../../../../../../../doc/V4/Development/Specifications/db/thirdPartyDb.xsd">
+    <RefConfig Name="DatabaseJjITTIAIiDBIiIoT">
+        <Component Name="ITTIAIiDBIiIoTCcDatabase:ITTIAIiDBIiIoT:Core:$ITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjCore"/>
+        <Component Name="ITTIAIiDBIiIoTCcDatabase:ITTIAIiDBIiIoT:FreeRTOSOoSupport:$ITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjFreeRTOSOoSupport"/>
+        <Component Name="ITTIAIiDBIiIoTCcDatabase:ITTIAIiDBIiIoT:ThreadXOoSupport:$ITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjThreadXOoSupport"/>
+        <ConfigFile Name="APP_ITTIA_H_FTL"/>
+        <ConfigFile Name="APP_ITTIA_C_FTL"/>
+        <ConfigFile Name="APP_ITTIA_CONFIG_H_FTL"/>
+        <ConfigFile Name="ITTIA_CRYTPO_C"/>
+        <Defines Condition="SEMITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjThreadXOoSupport" Name="OS_FILEX" Type="Cdefine"/>
+        <Defines Condition="SEMITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjThreadXOoSupport" Name="OS_THREADX" Type="Cdefine"/>
+        <Defines Condition="SEMITTIAIiDBIiIoTCcDatabaseJjITTIAIiDBIiIoTJjFreeRTOSOoSupport" Name="OS_FREERTOS" Type="Cdefine"/>
+    </RefConfig>
+    <RefConfigFile Added="true" Description="app_ittia.h ftl template" Name="APP_ITTIA_H_FTL" Template="app_ittia_h.ftl" destinationFolder="Core/Inc">
+        <File Category="header" Condition="all" Name="./app_ittia.h"/>
+    </RefConfigFile>
+    <RefConfigFile Added="true" Description="app_ittia.c ftl template" Name="APP_ITTIA_C_FTL" Template="app_ittia_c.ftl" destinationFolder="Core/Src">
+        <File Category="source" Condition="all" Name="./app_ittia.c"/>
+        <Argument Added="true" AddressOf="false" GenericType="simple" Name="GEN_ITTIA_DB_INIT_CODE" OptimizationCondition="equal"/>
+    </RefConfigFile>
+    <RefConfigFile Added="true" Description="app_ittia_config.h template file" Name="APP_ITTIA_CONFIG_H_FTL" Template="app_ittia_config_h.ftl" destinationFolder="Core/Inc">
+        <File Category="header" Condition="all" Name="./app_ittia_config.h"/>
+        <Argument Added="true" AddressOf="false" GenericType="simple" Name="DB_HARDWARE_CRYPTO" OptimizationCondition="equal"/>
+        <Argument Added="true" AddressOf="false" GenericType="simple" Name="DB_APP_MEM_BLOCK_SIZE" OptimizationCondition="equal"/>
+        <Argument Added="true" AddressOf="false" GenericType="simple" Name="DB_APP_MEM_SEG_BUFFER_SIZE" OptimizationCondition="equal"/>
+    </RefConfigFile>
+    <RefConfigFile Added="true" Description="Hardware encryption for ITTIA DB" Name="ITTIA_CRYTPO_C" Template="ittia_crypto_c.ftl">
+        <File Category="source" Condition="all" Name="Target/ittia_crypto.c"/>
+        <Argument Added="true" AddressOf="false" GenericType="simple" Name="DB_HARDWARE_CRYPTO" OptimizationCondition="equal"/>
+    </RefConfigFile>
+    <RefComponent Cclass="ITTIAIiDBIiIoTCcDatabase" Cgroup="ITTIAIiDBIiIoT" Cversion="8Gg6Gg3">
+        <SubComponent Csub="Core" Cvariant="true" Cversion="8Gg6Gg3">
+            <File Category="include" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/inc/"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/dbs_error_info.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/atomic/atomic.c"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/buddy.h"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/file/example/example_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/file/fatfs/fatfs_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/file/ramfs/ramfs_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/file/stdio/stdio_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_atomic.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_tls.c"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/freertos/ittia_freertos.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/os_file_list.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/os_file_ops.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/os_lib.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/os_mockup.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/os_utf.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/posix/posix.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/threadx/threadx.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/ucos_ii/ucos_ii.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/ucos_iii/ucos_iii.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/vxworks/vxworks.h"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os/win32/win32.h"/>
+            <File Category="sourceCpp" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/oslib.cpp"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_debug.c"/>
+            <File Category="sourceCpp" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_dump.cpp"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_error.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_fail.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_locale_info.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_malloc.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_nls.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_other.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_rand.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_subst.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_thread.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_utf.c"/>
+            <File Category="header" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/os_utils.h"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c"/>
+        </SubComponent>
+        <SubComponent Csub="FreeRTOSOoSupport" Cvariant="true" Cversion="8Gg6Gg3">
+            <File Category="library" Condition="CM4_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM4_GCC.a"/>
+            <File Category="library" Condition="CM7_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM7_GCC.a"/>
+            <File Category="library" Condition="CM33_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM33_GCC.a"/>
+            <File Category="library" Condition="CM4_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM4_IAR.a"/>
+            <File Category="library" Condition="CM7_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM7_IAR.a"/>
+            <File Category="library" Condition="CM33_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM33_IAR.a"/>
+            <File Category="library" Condition="CM4_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM4_ARMC.lib"/>
+            <File Category="library" Condition="CM7_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM7_ARMC.lib"/>
+            <File Category="library" Condition="CM33_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM33_ARMC.lib"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/freertos/ittia_freertos_mutex.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/freertos/ittia_freertos_sem.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/freertos/ittia_freertos_thread.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/freertos/ittia_freertos_time.c"/>
+        </SubComponent>
+        <SubComponent Csub="ThreadXOoSupport" Cvariant="true" Cversion="8Gg6Gg3">
+            <File Category="library" Condition="CM4_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM4_GCC.a"/>
+            <File Category="library" Condition="CM7_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM7_GCC.a"/>
+            <File Category="library" Condition="CM33_GCC;(SIiTcompilerIiGCC|SIiTcompilerIiGHhHh) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM33_GCC.a"/>
+            <File Category="library" Condition="CM4_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM4_IAR.a"/>
+            <File Category="library" Condition="CM7_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM7_IAR.a"/>
+            <File Category="library" Condition="CM33_IAR;(SIiTcompilerIiIAR) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM33_IAR.a"/>
+            <File Category="library" Condition="CM4_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM4)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM4_ARMC.lib"/>
+            <File Category="library" Condition="CM7_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM7)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM7_ARMC.lib"/>
+            <File Category="library" Condition="CM33_ARMC;(SIiTcompilerIiARMCC) &amp; (SIiDcoreIiCortexAaM33)" Name="Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_ThreadX_CM33_ARMC.lib"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/filex_dir.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/filex_file.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_mutex.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_sem.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c"/>
+            <File Category="source" Condition="" Name="Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_time.c"/>
+        </SubComponent>
+    </RefComponent>
+</IP>

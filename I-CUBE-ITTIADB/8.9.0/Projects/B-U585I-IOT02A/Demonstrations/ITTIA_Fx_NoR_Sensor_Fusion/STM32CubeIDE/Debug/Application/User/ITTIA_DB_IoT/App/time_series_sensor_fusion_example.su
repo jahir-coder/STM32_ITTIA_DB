@@ -1,0 +1,6 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/random_uint32.h:29:17:random_uint32_init	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/random_uint32.h:34:17:random_uint32	32	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/time_series_sensor_fusion_example.c:111:5:run_ittia_example	176	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/time_series_sensor_fusion_example.c:282:12:init_data_processing_query	96	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/time_series_sensor_fusion_example.c:418:6:DbWriterCallback	72	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/ITTIA_DB_IoT/App/time_series_sensor_fusion_example.c:482:12:db_stream_create_time_series_output	32	static

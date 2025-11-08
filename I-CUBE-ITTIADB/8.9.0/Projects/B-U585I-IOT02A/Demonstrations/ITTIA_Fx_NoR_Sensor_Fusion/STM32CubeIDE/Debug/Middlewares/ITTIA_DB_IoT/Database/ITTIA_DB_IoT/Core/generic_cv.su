@@ -1,0 +1,6 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:73:5:os_cond_init	32	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:91:5:os_cond_destroy	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:111:12:os_cond_signal_core	32	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:183:5:os_cond_signal	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:188:5:os_cond_broadcast	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/generic/generic_cv.c:193:5:os_cond_wait	40	static

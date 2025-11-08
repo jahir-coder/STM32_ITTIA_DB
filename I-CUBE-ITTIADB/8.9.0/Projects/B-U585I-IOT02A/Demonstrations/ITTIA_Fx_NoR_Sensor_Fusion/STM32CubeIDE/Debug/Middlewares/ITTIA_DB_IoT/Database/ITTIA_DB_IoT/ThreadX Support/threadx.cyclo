@@ -1,0 +1,4 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx.c:37:12:_os_threadx_error	4
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx.c:66:15:os_threadx_error	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx.c:73:5:os_threadx_init	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx.c:78:5:os_threadx_done	1

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.1. FreeRTOS+Windows &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2.2. Other Platforms" href="other.html" />
+    <link rel="prev" title="2. Installation" href="index.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../index.html">
+            <img class="logo" src="../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="index.html" title="2. Installation"
+             accesskey="P">previous</a>
+           |
+          <a href="other.html" title="2.2. Other Platforms"
+             accesskey="N">next</a>
+           |
+          <a href="../contents.html">Contents</a>
+           |
+          <a href="../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="freertos-windows">
+<h1><span class="section-number">2.1. </span>FreeRTOS+Windows<a class="headerlink" href="#freertos-windows" title="Permalink to this headline">¶</a></h1>
+<p>FreeRTOS is a real-time operating system for microcontrollers and selected
+microprocessors, while ITTIA DB is compatible with FreeRTOS.</p>
+<p>To get started developing on FreeRTOS, ITTIA will send you a package
+specifically for your environment. Extract this package into the development
+tools of your target board. This package will contain ITTIA DB IoT and the
+respective header files. This API can be utilized from an example project
+of your target board’s hardware vendor.</p>
+<p>To install and run ITTIA DB IoT on FreeRTOS:</p>
+<ol class="arabic simple">
+<li><p>Copy your evaluation package to your target directory.</p></li>
+<li><p>Extract the package to the root of your target directory.</p></li>
+</ol>
+<div class="align-center figure align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/extract_visual.png"><img alt="A visual for extracting DB IoT." src="../_images/extract_visual.png" style="width: 50%;" /></a>
+<p class="caption"><span class="caption-number">Figure 2.1: </span><span class="caption-text">Extract ITTIA DB IoT.</span><a class="headerlink" href="#id1" title="Permalink to this image">¶</a></p>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Copy your license certificate into the home directory of your package.</p></li>
+</ol>
+<div class="align-center figure align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/license_visual.png"><img alt="A visual for setting license certification." src="../_images/license_visual.png" style="width: 50%;" /></a>
+<p class="caption"><span class="caption-number">Figure 2.2: </span><span class="caption-text">ITTIA DB IoT License Placement.</span><a class="headerlink" href="#id2" title="Permalink to this image">¶</a></p>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Navigate to the root directory of your target and open <code class="docutils literal notranslate"><span class="pre">ittia_db_iot-FreeRTOS-Win32.sln</span></code> with MS Visual Studio 2019.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you receive a Security Warning, click OK. If you encounter any other error loading package contents, close Visual Studio
+and try again</p>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2. Installation</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.1. FreeRTOS+Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other.html">2.2. Other Platforms</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="index.html" title="2. Installation"
+              >previous</a> |
+            <a href="other.html" title="2.2. Other Platforms"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2.4. Process Sensor Data &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.2.5. HTAP Queries" href="htap-queries.html" />
+    <link rel="prev" title="3.2.3. Real-Time Materialized Views" href="real-time-materialized-views.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="real-time-materialized-views.html" title="3.2.3. Real-Time Materialized Views"
+             accesskey="P">previous</a>
+           |
+          <a href="htap-queries.html" title="3.2.5. HTAP Queries"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="process-sensor-data">
+<h1><span class="section-number">3.2.4. </span>Process Sensor Data<a class="headerlink" href="#process-sensor-data" title="Permalink to this headline">¶</a></h1>
+<p>Each iteration of the main processing loop:</p>
+<ul class="simple">
+<li><p>Simulates changing temperature and pressure sensor values.</p></li>
+<li><p>Puts into and processes the <code class="docutils literal notranslate"><span class="pre">drill_sensors</span></code> real-time stream.</p></li>
+<li><p>Processes the <code class="docutils literal notranslate"><span class="pre">downsample</span></code> real-time view.</p></li>
+<li><p>Queries the <code class="docutils literal notranslate"><span class="pre">drill_state</span></code> table.</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+<span class="n">os_day_time_t</span> <span class="n">current_time</span><span class="p">;</span>
+<span class="n">os_day_time</span><span class="p">(</span><span class="o">&amp;</span><span class="n">current_time</span><span class="p">);</span>
+
+<span class="k">static</span> <span class="k">const</span> <span class="n">os_wait_time_t</span> <span class="n">sensor_delay_max</span> <span class="o">=</span> <span class="n">WAIT_MILLISEC</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="k">static</span> <span class="k">const</span> <span class="n">os_wait_time_t</span> <span class="n">sensor_delay_min</span> <span class="o">=</span> <span class="n">WAIT_MILLISEC</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="k">static</span> <span class="k">const</span> <span class="n">os_wait_time_t</span> <span class="n">sensor_delay_step</span> <span class="o">=</span> <span class="n">WAIT_MILLISEC</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="kt">uint32_t</span> <span class="n">sensor_delay</span> <span class="o">=</span> <span class="n">sensor_delay_max</span><span class="p">;</span>
+
+<span class="kt">uint64_t</span> <span class="n">spindle_id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="n">db_float32_t</span> <span class="n">temperature_value_C</span> <span class="o">=</span> <span class="mf">65.00</span><span class="p">;</span>
+<span class="n">db_float32_t</span> <span class="n">pressure_value_kPa</span> <span class="o">=</span> <span class="mf">950.00</span><span class="p">;</span>
+
+<span class="n">db_timestamp_usec_t</span> <span class="n">start_time</span><span class="p">;</span>
+<span class="n">db_timestamp_usec_t</span> <span class="n">end_time</span> <span class="o">=</span> <span class="n">current_time</span><span class="p">;</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="cm">/* Set timestamps for stream processing */</span>
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">end_time</span><span class="p">;</span>
+    <span class="n">end_time</span> <span class="o">+=</span> <span class="n">sensor_delay</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">;</span>
+
+    <span class="cm">/* Increase sample rate slightly */</span>
+    <span class="n">sensor_delay</span> <span class="o">-=</span> <span class="n">sensor_delay_step</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">sensor_delay</span> <span class="o">&lt;</span> <span class="n">sensor_delay_min</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">sensor_delay</span> <span class="o">=</span> <span class="n">sensor_delay_max</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Write data in stream...</span>
+<span class="cm">    Insert data every 500 ms for Source Id = 1 only. */</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Process Spindle: %llu - Value: %5.2f</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="n">spindle_id</span><span class="p">,</span> <span class="n">temperature_value_C</span><span class="p">);</span>
+    <span class="n">fflush</span><span class="p">(</span><span class="n">stdout</span><span class="p">);</span>
+
+    <span class="cm">/* Prepare and store data */</span>
+    <span class="n">db_stream_set_uint64</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">,</span> <span class="n">kSpindleId</span><span class="p">,</span> <span class="n">spindle_id</span><span class="p">);</span>
+    <span class="n">db_stream_set_timestamp_usec</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">,</span> <span class="n">kStartTime</span><span class="p">,</span> <span class="n">start_time</span><span class="p">);</span>
+    <span class="n">db_stream_set_timestamp_usec</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">,</span> <span class="n">kEndTime</span><span class="p">,</span> <span class="n">end_time</span><span class="p">);</span>
+    <span class="n">db_stream_set_float32</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">,</span> <span class="n">kTemperatureC</span><span class="p">,</span> <span class="n">temperature_value_C</span><span class="p">);</span>
+    <span class="n">db_stream_set_float32</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">,</span> <span class="n">kPressure_kPa</span><span class="p">,</span> <span class="n">pressure_value_kPa</span><span class="p">);</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_process</span><span class="p">(</span><span class="n">drill_sensors</span><span class="p">.</span><span class="n">input_node</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot process stream input: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">Status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Simulate data updates cyclically */</span>
+    <span class="n">temperature_value_C</span> <span class="o">+=</span> <span class="mf">1.00</span><span class="p">;</span>
+    <span class="n">pressure_value_kPa</span> <span class="o">+=</span> <span class="mf">10.00</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">temperature_value_C</span> <span class="o">&gt;</span> <span class="mf">90.0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">temperature_value_C</span> <span class="o">=</span> <span class="mf">60.0</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="o">++</span><span class="n">spindle_id</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">spindle_id</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">spindle_id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Process the `downsample` real-time view in this thread, without blocking */</span>
+
+    <span class="n">db_stream_finish_processing</span><span class="p">(</span><span class="n">downsample</span><span class="p">.</span><span class="n">graph</span><span class="p">);</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_process_queued_input</span><span class="p">(</span><span class="n">downsample</span><span class="p">.</span><span class="n">graph</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot process stream queues: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">Status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Query the `drill_state` table */</span>
+
+    <span class="n">row_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="n">db_begin_tx</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db_fetch_scroll</span><span class="p">(</span><span class="n">drill_state_table</span><span class="p">,</span> <span class="n">DB_SEEK_FIRST</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">get_db_error</span><span class="p">();</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">Status</span> <span class="o">!=</span> <span class="n">DB_ENOMOREDATA</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+                <span class="s">&quot;Cannot fetch table data: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">Status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+            <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">db_commit_tx</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">row_count</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Read Spindle: %llu - End Time: %s - Average Temperature: %5.2f degrees C - Average Pressure: %5.2f kPa</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">spindle_id</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">sample_time</span><span class="p">,</span>
+            <span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">temperature_C</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">pressure_kPa</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">fflush</span><span class="p">(</span><span class="n">stdout</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">drill_state</span></code> table query is prepared before the main processing loop, to maximize performance:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+<span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+<span class="kt">size_t</span> <span class="n">row_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="cm">/*</span>
+<span class="cm">* Bind the table fields created by the db_aggregate_field_t list</span>
+<span class="cm">* to a local struct array variable.</span>
+<span class="cm">*/</span>
+<span class="k">struct</span> <span class="p">{</span>
+    <span class="kt">uint64_t</span> <span class="n">spindle_id</span><span class="p">;</span>
+    <span class="kt">char</span> <span class="n">sample_time</span><span class="p">[</span><span class="mi">30</span><span class="p">];</span>
+    <span class="n">db_float32_t</span> <span class="n">temperature_C</span><span class="p">;</span>
+    <span class="n">db_float32_t</span> <span class="n">pressure_kPa</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">rows</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<span class="n">db_bind_t</span> <span class="n">binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">kDownsampleSpindleId</span><span class="p">,</span>    <span class="n">DB_VARTYPE_UINT64</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">spindle_id</span><span class="p">),</span>
+    <span class="n">DB_BIND_STR</span><span class="p">(</span><span class="n">kDownsampleSampleTime</span><span class="p">,</span>   <span class="n">DB_VARTYPE_ANSISTR</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">sample_time</span><span class="p">),</span>
+    <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">kDownsampleTemperatureC</span><span class="p">,</span> <span class="n">DB_VARTYPE_FLOAT32</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">temperature_C</span><span class="p">),</span>
+    <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">kDownsamplePressure_kPa</span><span class="p">,</span> <span class="n">DB_VARTYPE_FLOAT32</span><span class="p">,</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">pressure_kPa</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="n">db_cursor_t</span> <span class="n">drill_state_table</span><span class="p">;</span>
+<span class="n">drill_state_table</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;drill_state&quot;</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">drill_state_table</span> <span class="o">==</span> <span class="nb">NULL</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+        <span class="s">&quot;Cannot open table: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+        <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">get_db_error</span><span class="p">()).</span><span class="n">description</span><span class="p">);</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cm">/* Initialize table cursor with row-wise array bindings */</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db_bind_columns</span><span class="p">(</span><span class="n">drill_state_table</span><span class="p">,</span> <span class="n">binds</span><span class="p">,</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">binds</span><span class="p">),</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="o">&amp;</span><span class="n">row_count</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+        <span class="s">&quot;Cannot bind columns: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+        <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">get_db_error</span><span class="p">()).</span><span class="n">description</span><span class="p">);</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.2. Indistrial Drill Use Case</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="introduction.html">3.2.1. Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="industrial-drill-schema.html">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l3"><a class="reference internal" href="real-time-materialized-views.html">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="htap-queries.html">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="real-time-materialized-views.html" title="3.2.3. Real-Time Materialized Views"
+              >previous</a> |
+            <a href="htap-queries.html" title="3.2.5. HTAP Queries"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

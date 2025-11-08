@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Release Notes</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    table { border-collapse: collapse; }
+    table > thead > tr > th { text-align: left; border-bottom: 1px solid; }
+    table > thead > tr > th,
+    table > thead > tr > td,
+    table > tbody > tr > th,
+    table > tbody > tr > td { padding: 5px 10px; }
+    table > tbody > tr + tr > td { border-top: 1px solid; }
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Release Notes</h1>
+</header>
+<h1 id="ittia-db-iot-for-stm32-evaluation">ITTIA DB IoT for STM32 Evaluation</h1>
+<p>Release date: 2023-07-07</p>
+<p>For questions about this package, please contact ITTIA by email at:</p>
+<p>info@ittia.com</p>
+<p>When you provide a valid company email address, ITTIA will provide technical support for 30-days.</p>
+<h2 id="introduction">Introduction</h2>
+<p>ITTIA DB IoT is a <em>commercial</em> time series database for STM32U5, STM32H7, STM32F7, STM32L4+, STM32H5, STM32WB, STM32MP1, STM32F5, STM32L4, and STM32F4 devices with at least 128 KiB RAM. Applications embedded with ITTIA DB IoT are empowered to perform real-time queries to analyze, and store time-series sensor data at the edge.</p>
+<p>Libraries for STM32CubeIDE, IAR EWARM, and Keil MDK-ARM are available, compatible with AzureRTOS ThreadX and FreeRTOS. ITTIA consulting services are available for custom development to support other operating systems and bare metal.</p>
+<p>This package supports ITTIA DB time series storage, a high performance data format for sensor data and other timestamp/value pairs. In addition, ITTIA DB table storage enables applications to create general-purpose tables and indexes for a variety of data types.</p>
+<p>ITTIA Software Development Lifecycle (SDL) is conformant with the security principles of ISO/IEC 62443. ITTIA DB IoT features include:</p>
+<ul>
+<li>Time series storage</li>
+<li>Stream processing</li>
+<li>Software AES database storage encryption</li>
+<li>Hardware AES database storage encryption, where available</li>
+</ul>
+<p>ITTIA DB and our support services help you to build secure, reliable products.</p>
+<h2 id="main-changes">Main Changes</h2>
+<p>New in ITTIA DB IoT 8.6.4:</p>
+<ul>
+<li>Update example .ioc files to STM32CubeMX 6.8.1</li>
+<li>New example project for ITTIA DB IoT with ThreadX on STM32H7</li>
+<li>Remove example project for ITTIA DB IoT with FreeRTOS on STM32H7</li>
+</ul>
+<p>New in ITTIA DB IoT 8.6.3:</p>
+<ul>
+<li>New libraries and subcomponent for FreeRTOS support</li>
+<li>New subcomponent for ThreadX support</li>
+<li>New example project for ITTIA DB IoT with FreeRTOS on STM32H7</li>
+</ul>
+<p>New in ITTIA DB IoT 8.6.2:</p>
+<ul>
+<li>Introduce STM32Cube expansion package for ITTIA DB IoT</li>
+</ul>
+<h2 id="content">Content</h2>
+<p>Software components in this package:</p>
+<ul>
+<li>ITTIA DB IoT 8.6.4 embedded database library</li>
+<li>ITTIA_DB_IoT_Fx_NoR demonstration for B-U585I-IOT02A</li>
+<li>ITTIA_DB_IoT_Fx_SD demonstration for STM32H747I-DISCO</li>
+</ul>
+<h2 id="development-toolchains-and-compilers">Development Toolchains and Compilers</h2>
+<p>Supported toolchains:</p>
+<ul>
+<li>STM32CubeIDE 1.11</li>
+<li>IAR EWARM 9.10.2</li>
+<li>Keil MDK-ARM 5.37</li>
+</ul>
+<h2 id="supported-devices-and-hardware-boards">Supported Devices and Hardware Boards</h2>
+<p>Supported architectures:</p>
+<ul>
+<li>Cortex-M4</li>
+<li>Cortex-M7</li>
+<li>Cortex-M33</li>
+</ul>
+<p>Prerequisites:</p>
+<ul>
+<li>STM32CubeIDE 1.11</li>
+<li>STM32CubeU5 Firmware Package V1.2.0</li>
+<li>STM32CubeH7 Firmware Package V1.11.0</li>
+<li>X-CUBE-AZRTOS-H7 V3.1.0</li>
+<li>ThreadX</li>
+<li>FileX</li>
+<li>FreeRTOS</li>
+</ul>
+<p>Verified platforms:</p>
+<ul>
+<li>B-U585I-IOT02A</li>
+<li>STM32H747I-DISCO</li>
+</ul>
+<p>To request support for other architectures, email info@ittia.com</p>
+<h2 id="known-limitations">Known Limitations</h2>
+<p>This evaluation package is provided under a time-restricted license. Timestamps dated after the year 2023 will be rejected with the error DB_EEVAL.</p>
+<p>ThreadX and FileX middleware components are required by the libraries in this package. Ports to other operating systems, file systems, storage media, and bare metal are available upon request.</p>
+<p>For more information, contact: info@ittia.com</p>
+<h2 id="installation">Installation</h2>
+<p>To create an ITTIA DB IoT project for STM32CubeIDE with STM32CubeMX:</p>
+<ol type="1">
+<li><p>Create a new project with STM32CubeMX for STM32CubeIDE. Do not open the project with STM32CubeIDE until code is generated.</p>
+<p>The project must enable ThreadX and FileX in the <strong>Pinout &amp; Configuration</strong> tab. Either use the example Fx_NoR_Write_Read_File to create a project that has these enabled already, or enable them manually in a new project.</p></li>
+<li><p>In the <strong>Pinout &amp; Configuration</strong> tab, select the <strong>Software Packs</strong> drop-down menu and choose <strong>Manage Software Packs</strong>.</p>
+<p>In the dialog window, click the <strong>From Url …</strong> button. Click the <strong>New</strong> button, then add the following new URL:</p>
+<p>https://www.ittia.com/download/packs/STM32/ITTIA_DB.pidx</p>
+<p>In the <strong>Embedded Software Packages Manager</strong>, navigate to the <strong>ITTIA</strong> tab, click the check box for “ITTIA DB Database”, then press the <strong>Install</strong> button.</p>
+<p>Close the dialog after ITTIA DB is installed.</p></li>
+<li><p>In the <strong>Pinout &amp; Configuration</strong> tab, select the <strong>Software Packs</strong> drop-down menu and choose <strong>Select Components</strong>.</p>
+<p>Expand ITTIA_DB.I-CUBE-ITTIADB completely, then check the <strong>Selection</strong> boxes for <strong>ITTIA_DB_IoT / Core</strong> and <strong>ITTIA_DB_IoT / ThreadX Support</strong>.</p>
+<p>Click <strong>Ok</strong>.</p></li>
+<li><p>In the <strong>Categories</strong> list, expand <strong>Software Packs</strong>. Click on “ITTIA_DB.I-CUBE-ITTIADB”. Then check the <strong>Database ITTIA DB IoT</strong> mode.</p></li>
+<li><p>In the <strong>Project Manager</strong> tab, set the toolchain/IDE to <strong>STM32CubeIDE</strong>.</p></li>
+<li><p>Click the <strong>Generate Code</strong> button. After code generation succeeds, a dialog will appear. Click <strong>Open Project</strong> to open the project in STM32CubeIDE.</p></li>
+</ol>
+<p>Then, in the STM32CubeIDE:</p>
+<ol type="1">
+<li><p>Right-click the project name and select <strong>Convert to C++</strong>.</p></li>
+<li><p>In main.c, include “app_ittia.h” in <strong>USER CODE BEGIN Includes</strong></p></li>
+<li><p>In main.c, call MX_ITTIA_Init(); in <strong>USER CODE BEGIN 2</strong></p></li>
+<li><p>In app_filex.c, include “ittia/os/threadx/filex_file.h”</p></li>
+<li><p>In app_filex.c, replace call to <code>fx_media_close(&amp;nor_flash_disk)</code> with <code>db_set_filex_media(&amp;nor_flash_disk)</code></p></li>
+</ol>
+<h2 id="manual-installation">Manual Installation</h2>
+<p>To manually add ITTIA DB IoT to an existing project in any supported IDE, without STM32CubeMX:</p>
+<ol type="1">
+<li><p>Define one the following symbols, corresponding to your operating system:</p>
+<ul>
+<li><code>OS_THREADX</code> for Azure RTOS ThreadX</li>
+<li><code>OS_FREERTOS</code> for FreeRTOS</li>
+</ul></li>
+<li><p>Define the following symbol:</p>
+<ul>
+<li><code>DB_EXCLUDE_RAMFS_FILE</code> to disable the virtual RAM file system</li>
+</ul></li>
+<li><p>Define one of the following symbols, corresponding to your file system:</p>
+<ul>
+<li><code>HAVE_FILEX_FILE</code> for Azure RTOS FileX</li>
+<li><code>HAVE_FATFS_FILE</code> for FatFs</li>
+<li><code>HAVE_STDIO_FILE</code> for standard C I/O</li>
+<li><code>HAVE_EXAMPLE_FILE</code> for a custom implementation</li>
+</ul></li>
+<li><p>Add the following include paths, relative to the package root directory:</p>
+<ul>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/inc</code></li>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/src</code></li>
+</ul></li>
+<li><p>Add all C and C++ source files from the following folder and its subfolders:</p>
+<ul>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/src</code></li>
+</ul></li>
+<li><p>Add the library from the following folder that corresponds to your operating system, MCU core, and compiler:</p>
+<ul>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/lib</code></li>
+</ul>
+<p>For example, to target FreeRTOS on a Cortex-M7 core with the IAR compiler, add the library:</p>
+<ul>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/lib/libittia_db_iot_FreeRTOS_CM7_IAR.a</code></li>
+</ul></li>
+<li><p>Provide an implementation for the hardware encryption callback functions. For example, to disable hardware encryption:</p>
+<pre><code>#include &lt;ittia/os/os_crypto.h&gt;
+
+void * os_hardware_aes_init(const void * cipher_data, size_t cipher_data_size)
+{
+    return NULL;
+}
+
+dbstatus_t os_hardware_aes_encrypt_block(void * data, uint32_t ctr[4], uint32_t ev[4])
+{
+    return DB_ENOTIMPL;
+}</code></pre></li>
+<li><p>Initialize the database library. For example:</p>
+<pre><code>#include &lt;ittia/db/db_iot_storage.h&gt;
+
+db_init_ex(DB_API_VER, NULL);</code></pre></li>
+<li><p>Create a database storage, with a C stack of at least 8 KiB:</p>
+<pre><code>db_open_iot_file_storage(&quot;example.ittiadb&quot;,
+                         NULL,
+                         DB_CREATE_OR_OVERWRITE,
+                         DB_DEF_PAGE_SIZE,
+                         NULL,
+                         0,
+                         NULL);</code></pre>
+<p>If no file system is selected and <code>DB_EXCLUDE_RAMFS_FILE</code> is not defined, this will use ramfs_file to create the database file in memory. If the device does not have enough memory, storage creation will fail with the error DB_EIO.</p>
+<p>To implement a custom storage interface, define both <code>DB_EXCLUDE_RAMFS_FILE</code> and <code>HAVE_EXAMPLE_FILE</code>, then edit the following files:</p>
+<ul>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/inc/ittia/os/file/example_file/example_file.h</code></li>
+<li><code>Middlewares/Third_Party/ITTIA_DB_IoT/src/file/example_file/example_file.c</code></li>
+</ul></li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3. Tutorial &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.1. Application Development" href="application-development/index.html" />
+    <link rel="prev" title="2.2. Other Platforms" href="../installation/other.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../index.html">
+            <img class="logo" src="../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="../installation/other.html" title="2.2. Other Platforms"
+             accesskey="P">previous</a>
+           |
+          <a href="application-development/index.html" title="3.1. Application Development"
+             accesskey="N">next</a>
+           |
+          <a href="../contents.html">Contents</a>
+           |
+          <a href="../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="tutorial"></span><div class="section" id="id1">
+<h1><span class="section-number">3. </span>Tutorial<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h1>
+<p>Before starting the tutorial, install ITTIA DB onto your preferred development
+platform. This section describes major functionalities and features so you can
+rapidly gain an understanding of the value that ITTIA DB provides. However,
+the tutorial does not cover all features provided by ITTIA DB.</p>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="application-development/index.html">3.1. Application Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="application-development/time-series.html">3.1.1. Time Series Storage API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="application-development/embedded-table.html">3.1.2. Embedded Table API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="industrial-drill-use-case/index.html">3.2. Indistrial Drill Use Case</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/introduction.html">3.2.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/industrial-drill-schema.html">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/real-time-materialized-views.html">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/process-sensor-data.html">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/htap-queries.html">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mvcc/index.html">3.3. Shared Access</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mvcc/index.html#spawning-threads-with-freertos">3.3.1. Spawning threads with FreeRTOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvcc/index.html#connecting-to-ittia-db-with-freertos">3.3.2. Connecting to ITTIA DB with FreeRTOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvcc/index.html#multi-version-concurrency-control">3.3.3. Multi Version Concurrency Control</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Tutorial</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="industrial-drill-use-case/index.html">3.2. Indistrial Drill Use Case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="../installation/other.html" title="2.2. Other Platforms"
+              >previous</a> |
+            <a href="application-development/index.html" title="3.1. Application Development"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

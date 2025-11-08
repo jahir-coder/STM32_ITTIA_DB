@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.4. ITTIA DB SQL C API &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5.4.1. Getting Started" href="getting-started.html" />
+    <link rel="prev" title="5.3.2.5. Stream to Table Connectivity" href="../iot/stream/stream-to-table.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="../iot/stream/stream-to-table.html" title="5.3.2.5. Stream to Table Connectivity"
+             accesskey="P">previous</a>
+           |
+          <a href="getting-started.html" title="5.4.1. Getting Started"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="ittia-db-sql-c-api">
+<h1><span class="section-number">5.4. </span>ITTIA DB SQL C API<a class="headerlink" href="#ittia-db-sql-c-api" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">5.4.1. Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#initializing-the-library">5.4.1.1. Initializing the Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#creating-and-opening-a-database">5.4.1.2. Creating and Opening a Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#error-handling">5.4.1.3. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="database-design.html">5.4.2. Database Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="database-design.html#column-types">5.4.2.1. Column Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database-design.html#tables-and-fields">5.4.2.2. Tables and Fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database-design.html#primary-keys-unique-keys-and-indexes">5.4.2.3. Primary Keys, Unique Keys, and Indexes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database-design.html#foreign-keys">5.4.2.4. Foreign Keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database-design.html#sequence-generators">5.4.2.5. Sequence Generators</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transactions.html">5.4.3. Transactions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rows.html">5.4.4. Dynamic Rows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rows.html#managed-fields">5.4.4.1. Managed Fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rows.html#absolute-bound-fields">5.4.4.2. Absolute Bound Fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rows.html#relative-bound-fields">5.4.4.3. Relative Bound Fields</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="table-cursors.html">5.4.5. C Table Cursors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#cursors">5.4.5.1. Cursors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#traversing-a-cursor-s-row-set">5.4.5.2. Traversing a Cursor’s Row Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#table-cursors">5.4.5.3. Table Cursors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#inserting-data">5.4.5.4. Inserting Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#searching-a-table-cursor">5.4.5.5. Searching a Table Cursor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#sorting-a-table-cursor">5.4.5.6. Sorting a Table Cursor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#updating-a-table-cursor">5.4.5.7. Updating a Table Cursor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#deleting-a-table-row">5.4.5.8. Deleting a Table Row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="table-cursors.html#reading-and-writing-blobs">5.4.5.9. Reading and Writing BLOBs</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<p>The ITTIA DB SQL C API provides the most direct interface to the database.
+This section explains how to perform many operations with the C API.</p>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../native-development/index.html">5.2. Building C and C++ API Programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iot/index.html">5.3. ITTIA DB IoT C API</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5.4. ITTIA DB SQL C API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting-started.html">5.4.1. Getting Started</a></li>
+<li class="toctree-l3"><a class="reference internal" href="database-design.html">5.4.2. Database Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transactions.html">5.4.3. Transactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rows.html">5.4.4. Dynamic Rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="table-cursors.html">5.4.5. C Table Cursors</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../cpp/index.html">5.5. ITTIA DB SQL C++ API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="../iot/stream/stream-to-table.html" title="5.3.2.5. Stream to Table Connectivity"
+              >previous</a> |
+            <a href="getting-started.html" title="5.4.1. Getting Started"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

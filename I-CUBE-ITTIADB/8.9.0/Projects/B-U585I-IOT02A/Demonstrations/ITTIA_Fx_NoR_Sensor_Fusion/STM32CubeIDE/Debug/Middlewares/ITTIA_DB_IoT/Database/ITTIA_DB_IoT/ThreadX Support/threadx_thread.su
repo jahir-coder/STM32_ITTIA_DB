@@ -1,0 +1,15 @@
+../../../../../../Middlewares/Third_Party/ITTIA_DB_IoT/inc/ittia/os/atomic/atomic_arm_gcc.h:267:1:os_atomic_native_inc	24	static,ignoring_inline_asm
+../../../../../../Middlewares/Third_Party/ITTIA_DB_IoT/inc/ittia/os/atomic/atomic_arm_gcc.h:283:1:os_atomic_native_dec	24	static,ignoring_inline_asm
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:60:12:_thread_close	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:76:13:thread_start	24	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:93:15:os_thread_spawn	104	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:163:1:os_thread_id	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:169:25:os_thread_self	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:183:16:os_thread_set_name	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:187:15:os_thread_join	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:202:15:os_thread_dup	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:211:15:os_thread_close	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:222:15:os_thread_attach	24	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:253:15:os_thread_detach	16	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:274:5:os_threadx_threads_init	8	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Middlewares/Third_Party/ITTIA_DB_IoT/src/threadx/threadx_thread.c:279:5:os_threadx_threads_done	8	static

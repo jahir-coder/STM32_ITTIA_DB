@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2.3. Real-Time Materialized Views &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.2.4. Process Sensor Data" href="process-sensor-data.html" />
+    <link rel="prev" title="3.2.2. Industrial Drill Schema" href="industrial-drill-schema.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="industrial-drill-schema.html" title="3.2.2. Industrial Drill Schema"
+             accesskey="P">previous</a>
+           |
+          <a href="process-sensor-data.html" title="3.2.4. Process Sensor Data"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="real-time-materialized-views">
+<h1><span class="section-number">3.2.3. </span>Real-Time Materialized Views<a class="headerlink" href="#real-time-materialized-views" title="Permalink to this headline">¶</a></h1>
+<p>The Industrial Drill example uses the <a class="reference internal" href="../../api/iot/stream/index.html#api-stream-c"><span class="std std-ref">IoT Stream Embedded C API</span></a> to create
+real-time materialized views.</p>
+<p>Register the <code class="docutils literal notranslate"><span class="pre">overheat_filter</span></code> view:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 3.3 </span><span class="caption-text">industrial_drills-overheat_filter.h</span><a class="headerlink" href="#id1" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef INDUSTRIAL_DRILLS_OVERHEAT_FILTER_H</span>
+<span class="cp">#define INDUSTRIAL_DRILLS_OVERHEAT_FILTER_H</span>
+
+<span class="cm">/* ITTIA DB SQL database library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+
+
+<span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="p">{</span>
+    <span class="cm">/* Stream processing graph that implements the filter */</span>
+    <span class="n">db_stream_graph_t</span> <span class="n">graph</span><span class="p">;</span>
+
+    <span class="cm">/* Dedicated connection for overheat_filter_handler */</span>
+    <span class="n">db_t</span> <span class="n">db_conn</span><span class="p">;</span>
+    <span class="cm">/* SQL statements used by overheat_filter_handler */</span>
+    <span class="n">db_cursor_t</span> <span class="n">insert_overheat_begin</span><span class="p">;</span>
+    <span class="n">db_cursor_t</span> <span class="n">insert_overheat_end</span><span class="p">;</span>
+    <span class="cm">/* SQL parameters used by overheat_filter_handler */</span>
+    <span class="n">db_row_t</span> <span class="n">param_row</span><span class="p">;</span>
+    <span class="kt">int32_t</span> <span class="n">source_id</span><span class="p">;</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">event_time</span><span class="p">;</span>
+    <span class="kt">uint32_t</span> <span class="n">spindle_id</span><span class="p">;</span>
+<span class="p">};</span>
+
+
+<span class="kt">int</span> <span class="nf">init_overheat_filter</span><span class="p">(</span><span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span> <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">database_name</span><span class="p">,</span> <span class="n">db_float32_t</span> <span class="n">temperature_threshold</span><span class="p">);</span>
+
+<span class="kt">void</span> <span class="nf">destroy_overheat_filter</span><span class="p">(</span><span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">);</span>
+
+<span class="cp">#endif </span><span class="c1">// INDUSTRIAL_DRILLS_OVERHEAT_FILTER_H</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 3.4 </span><span class="caption-text">examples/industrial_drills-overheat_filter.c</span><a class="headerlink" href="#id2" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&quot;industrial_drills-overheat_filter.h&quot;</span><span class="cp"></span>
+
+<span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;stdlib.h&gt;</span><span class="cp"></span>
+
+<span class="cm">/* ITTIA DB SQL database library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+<span class="cm">/* Error names and descriptions */</span>
+<span class="cp">#include</span> <span class="cpf">&quot;dbs_error_info.h&quot;</span><span class="cp"></span>
+
+<span class="cp">#include</span> <span class="cpf">&quot;industrial_drills-drill_sensors.h&quot;</span><span class="cp"></span>
+
+<span class="k">static</span> <span class="kt">void</span> <span class="n">overheat_filter_handler</span><span class="p">(</span><span class="n">db_stream_node_t</span> <span class="n">node</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span> <span class="n">arg</span><span class="p">);</span>
+
+<span class="kt">int</span> <span class="nf">init_overheat_filter</span><span class="p">(</span>
+    <span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span>
+    <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">,</span>
+    <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">database_name</span><span class="p">,</span>
+    <span class="n">db_float32_t</span> <span class="n">temperature_threshold</span>
+    <span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+
+    <span class="cm">/* Initialize shared state for `event_filter` callback */</span>
+    <span class="p">{</span>
+        <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">database_name</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">status</span><span class="p">))</span>
+        <span class="p">{</span>
+            <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+                <span class="s">&quot;Cannot connect to database %s for `overheat_filter`: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="n">database_name</span><span class="p">,</span>
+                <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+            <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="cm">/* SQL statement to execute when overheating begins for a given `source_id` */</span>
+        <span class="cm">/* Alert = 1: action must be taken immediately */</span>
+        <span class="k">static</span> <span class="k">const</span> <span class="kt">char</span> <span class="n">statement_begin</span><span class="p">[]</span> <span class="o">=</span>
+            <span class="s">&quot;insert into event_log (source_id, event_time, severity_code, message)&quot;</span>
+            <span class="s">&quot;  values (?, ?, 1, concat(&#39;Overheating begins for spindle &#39;, ?))&quot;</span><span class="p">;</span>
+        <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_begin</span> <span class="o">=</span> <span class="n">db_prepare_sql_cursor</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">statement_begin</span><span class="p">,</span> <span class="n">DB_CURSOR_ENCODING_UTF8</span><span class="p">);</span>
+
+        <span class="cm">/* SQL statement to execute when overheating ends for a given `source_id` */</span>
+        <span class="cm">/* Notice = 5: normal but significant condition */</span>
+        <span class="k">static</span> <span class="k">const</span> <span class="kt">char</span> <span class="n">statement_end</span><span class="p">[]</span> <span class="o">=</span>
+            <span class="s">&quot;insert into event_log (source_id, event_time, severity_code, message)&quot;</span>
+            <span class="s">&quot;  values (?, ?, 5, concat(&#39;Overheating ends for spindle &#39;, ?))&quot;</span><span class="p">;</span>
+        <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_end</span> <span class="o">=</span> <span class="n">db_prepare_sql_cursor</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">statement_end</span><span class="p">,</span> <span class="n">DB_CURSOR_ENCODING_UTF8</span><span class="p">);</span>
+
+        <span class="cm">/* Bind SQL parameters */</span>
+        <span class="n">db_bind_t</span> <span class="n">param_binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">DB_VARTYPE_SINT32</span><span class="p">,</span>         <span class="n">state</span><span class="o">-&gt;</span><span class="n">source_id</span> <span class="p">),</span>
+            <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">DB_VARTYPE_TIMESTAMP_USEC</span><span class="p">,</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">event_time</span><span class="p">),</span>
+            <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">DB_VARTYPE_UINT32</span><span class="p">,</span>         <span class="n">state</span><span class="o">-&gt;</span><span class="n">spindle_id</span><span class="p">),</span>
+        <span class="p">};</span>
+        <span class="n">state</span><span class="o">-&gt;</span><span class="n">param_row</span> <span class="o">=</span> <span class="n">db_alloc_row</span><span class="p">(</span><span class="n">param_binds</span><span class="p">,</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">param_binds</span><span class="p">));</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nb">NULL</span> <span class="o">==</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_begin</span> <span class="o">||</span>
+            <span class="nb">NULL</span> <span class="o">==</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_end</span> <span class="o">||</span>
+            <span class="nb">NULL</span> <span class="o">==</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">param_row</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+                <span class="s">&quot;Cannot initialize SQL statements for overheat_filter: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">get_db_error</span><span class="p">()).</span><span class="n">description</span><span class="p">);</span>
+            <span class="n">destroy_overheat_filter</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+            <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="cm">/* Use a constant source_id for this stream */</span>
+        <span class="n">state</span><span class="o">-&gt;</span><span class="n">source_id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Initialized SQL statements for overheat_filter</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Initialize real-time view named `overheat_filter` as a stream processing graph */</span>
+    <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_graph</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="cm">/* The graph will read input from the `drill_sensors` stream */</span>
+    <span class="n">db_stream_node_t</span> <span class="n">stream_input_node</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_queued_input</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream_input_node</span><span class="p">,</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">,</span> <span class="s">&quot;drill_sensors&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* The graph will filter input only when `temperature_C` &gt;= `temperature_threshold` */</span>
+    <span class="n">db_stream_node_t</span> <span class="n">stream_filter_node</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_filter_float32</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream_filter_node</span><span class="p">,</span> <span class="n">stream_input_node</span><span class="p">,</span> <span class="n">kTemperatureC</span><span class="p">,</span> <span class="n">DB_SEEK_GREATER_OR_EQUAL</span><span class="p">,</span> <span class="n">temperature_threshold</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* The graph will put filtered output into a new stream named `overheat_filter`.</span>
+<span class="cm">     * Do this before any database writes to ensure real-time behavior.  */</span>
+    <span class="n">db_stream_node_t</span> <span class="n">stream_register_node</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_register_output</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream_register_node</span><span class="p">,</span> <span class="n">stream_filter_node</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">,</span> <span class="s">&quot;overheat_filter&quot;</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* The graph will insert into the `event_log` table through all callback function. */</span>
+    <span class="n">db_stream_node_t</span> <span class="n">stream_output_node</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_row_output</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream_output_node</span><span class="p">,</span> <span class="n">stream_register_node</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">overheat_filter_handler</span><span class="p">,</span> <span class="n">state</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot create real-time view `overheat_filter`: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+        <span class="n">destroy_overheat_filter</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Initialized real-time view `overheat_filter`</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span> <span class="nf">destroy_overheat_filter</span><span class="p">(</span><span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">db_stream_free_graph</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_cursor</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_begin</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_begin</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_cursor</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_end</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_end</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_free_row</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">param_row</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">param_row</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_disconnect</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cm">/* Callback function for db_stream_create_row_output. Since this function is a</span>
+<span class="cm"> * performance hot-spot, SQL statements are already prepared. */</span>
+<span class="k">static</span> <span class="kt">void</span> <span class="n">overheat_filter_handler</span><span class="p">(</span><span class="n">db_stream_node_t</span> <span class="n">node</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span> <span class="n">arg</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span> <span class="n">state</span> <span class="o">=</span> <span class="p">(</span><span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="o">*</span><span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+    <span class="k">const</span> <span class="kt">char</span> <span class="n">tag</span> <span class="o">=</span> <span class="n">db_stream_get_tag</span><span class="p">(</span><span class="n">node</span><span class="p">);</span>
+
+    <span class="cm">/* Choose a prepared SQL statement based on the event tag */</span>
+    <span class="n">db_cursor_t</span> <span class="n">insert_statement</span><span class="p">;</span>
+    <span class="k">switch</span> <span class="p">(</span><span class="n">db_stream_get_tag</span><span class="p">(</span><span class="n">node</span><span class="p">))</span> <span class="p">{</span>
+        <span class="k">case</span> <span class="sc">&#39;+&#39;</span><span class="o">:</span> <span class="p">{</span>
+            <span class="cm">/* Log the first event that exceeds the overheat threshold */</span>
+            <span class="n">insert_statement</span> <span class="o">=</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_begin</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">case</span> <span class="sc">&#39;-&#39;</span><span class="o">:</span> <span class="p">{</span>
+            <span class="cm">/* Log the last event that exceeded the overheat threshold */</span>
+            <span class="n">insert_statement</span> <span class="o">=</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">insert_overheat_end</span><span class="p">;</span>
+            <span class="k">break</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">default</span><span class="o">:</span> <span class="p">{</span>
+            <span class="cm">/* Ignore events between the first and last to exceed the threshold */</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Copy SQL parameters from the stream and execute the insert statement */</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">spindle_id</span> <span class="o">=</span> <span class="n">db_stream_get_uint32</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">kSpindleId</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">event_time</span> <span class="o">=</span> <span class="n">db_stream_get_timestamp_usec</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">kEndTime</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">db_execute</span><span class="p">(</span><span class="n">insert_statement</span><span class="p">,</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">param_row</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">))</span> <span class="p">{</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_commit_tx</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">DB_DEFAULT_COMPLETION</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Register the <code class="docutils literal notranslate"><span class="pre">downsample</span></code> materialized view:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Listing 3.5 </span><span class="caption-text">examples/industrial_drills-downsample.h</span><a class="headerlink" href="#id3" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef INDUSTRIAL_DRILLS_DOWNSAMPLE_H</span>
+<span class="cp">#define INDUSTRIAL_DRILLS_DOWNSAMPLE_H</span>
+
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+
+<span class="k">struct</span> <span class="nc">downsample_t</span>
+<span class="p">{</span>
+    <span class="n">db_stream_graph_t</span> <span class="n">graph</span><span class="p">;</span>
+    <span class="n">db_t</span> <span class="n">db_conn</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cm">/* Fields of the `downsample` real-time materialized view */</span>
+<span class="k">enum</span> <span class="p">{</span>
+    <span class="n">kDownsampleSpindleId</span><span class="p">,</span>     <span class="c1">// uint32</span>
+    <span class="n">kDownsampleSampleTime</span><span class="p">,</span>    <span class="c1">// timestamp</span>
+    <span class="n">kDownsampleTemperatureC</span><span class="p">,</span>  <span class="c1">// float32</span>
+    <span class="n">kDownsamplePressure_kPa</span>   <span class="c1">// float32</span>
+<span class="p">};</span>
+
+<span class="kt">int</span> <span class="nf">init_downsample</span><span class="p">(</span><span class="k">struct</span> <span class="nc">downsample_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span> <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">database_name</span><span class="p">);</span>
+
+<span class="kt">void</span> <span class="nf">destroy_downsample</span><span class="p">(</span><span class="k">struct</span> <span class="nc">downsample_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">);</span>
+
+<span class="cp">#endif </span><span class="c1">// INDUSTRIAL_DRILLS_DOWNSAMPLE_H</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Listing 3.6 </span><span class="caption-text">examples/industrial_drills-downsample.c</span><a class="headerlink" href="#id4" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&quot;industrial_drills-downsample.h&quot;</span><span class="cp"></span>
+
+<span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;stdlib.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;string.h&gt;</span><span class="cp"></span>
+
+<span class="cm">/* ITTIA DB SQL database library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+<span class="cm">/* Error names and descriptions */</span>
+<span class="cp">#include</span> <span class="cpf">&quot;dbs_error_info.h&quot;</span><span class="cp"></span>
+
+<span class="cp">#include</span> <span class="cpf">&quot;industrial_drills-drill_sensors.h&quot;</span><span class="cp"></span>
+
+<span class="kt">int</span> <span class="nf">init_downsample</span><span class="p">(</span>
+    <span class="k">struct</span> <span class="nc">downsample_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span>
+    <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">,</span>
+    <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">database_name</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+
+    <span class="p">{</span>
+        <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">database_name</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">status</span><span class="p">))</span>
+        <span class="p">{</span>
+            <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+                <span class="s">&quot;Cannot connect to database %s for `downsample`: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="n">database_name</span><span class="p">,</span>
+                <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+            <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_graph</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="cm">/* Get input from `drill_sensors`, ignoring the `source_id` key */</span>
+    <span class="n">db_stream_node_t</span> <span class="n">DownsampleInputNode</span><span class="p">;</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_queued_input</span><span class="p">(</span>
+        <span class="o">&amp;</span><span class="n">DownsampleInputNode</span><span class="p">,</span>   <span class="cm">/* [out] node */</span>
+        <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span>           <span class="cm">/* graph */</span>
+        <span class="n">stream_env</span><span class="p">,</span>             <span class="cm">/* stream_env */</span>
+        <span class="s">&quot;drill_sensors&quot;</span><span class="p">,</span>        <span class="cm">/* stream_name */</span>
+        <span class="n">DB_FOR_SYSTEM_TIME_ALL</span><span class="p">,</span> <span class="cm">/* flags */</span>
+        <span class="mi">100</span><span class="p">);</span>                   <span class="cm">/* queue_row_count */</span>
+
+    <span class="n">db_stream_node_t</span> <span class="n">StreamWindowNode</span><span class="p">;</span>
+    <span class="n">db_stream_node_t</span> <span class="n">StreamAggregateNode</span><span class="p">;</span>
+    <span class="n">db_stream_node_t</span> <span class="n">StreamTableOutputNode</span><span class="p">;</span>
+    <span class="n">db_stream_node_t</span> <span class="n">StreamTimeSeriesColumnsOutputNode</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="cm">/*</span>
+<span class="cm">        * Create a time window node with tumbling output: the most recent 1 second of data</span>
+<span class="cm">        * is refreshed every 1 second.</span>
+<span class="cm">        */</span>
+        <span class="k">static</span> <span class="k">const</span> <span class="n">db_interval_t</span> <span class="n">window_usec</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">;</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_time_interval_window</span><span class="p">(</span>
+            <span class="o">&amp;</span><span class="n">StreamWindowNode</span><span class="p">,</span>
+            <span class="n">DownsampleInputNode</span><span class="p">,</span>
+            <span class="n">window_usec</span><span class="p">,</span>
+            <span class="n">window_usec</span><span class="p">,</span>
+            <span class="mi">1000</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="cm">/*</span>
+<span class="cm">        * Create an aggregate node that calculates a running average for each sensor ID.</span>
+<span class="cm">        * Averages are recalculated each time the tumbling window refreshes, which is once</span>
+<span class="cm">        * per second per sensor ID in this example.</span>
+<span class="cm">        *</span>
+<span class="cm">        * Count and sum aggregates are also calculated for more verbose output. These could</span>
+<span class="cm">        * be omitted to reduce the storage overhead.</span>
+<span class="cm">        */</span>
+
+        <span class="c1">// List of output fields for the Aggregate node</span>
+        <span class="n">db_aggregate_field_t</span> <span class="n">aggr_fields</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="c1">// kDownsampleSpindleId: Group by Sensor ID</span>
+            <span class="p">{</span> <span class="n">kSpindleId</span><span class="p">,</span>    <span class="n">DB_AGGREGATE_GROUP_BY</span><span class="p">,</span>      <span class="s">&quot;spindle_id&quot;</span> <span class="p">},</span>
+            <span class="c1">// kDownsampleSampleTime: Record the timestamp at the end of each tumbling window</span>
+            <span class="p">{</span> <span class="mi">-1</span><span class="p">,</span>            <span class="n">DB_AGGREGATE_END_TIMESTAMP</span><span class="p">,</span> <span class="s">&quot;sample_time&quot;</span> <span class="p">},</span>
+            <span class="c1">// kDownsampleTemperatureC: Calculate the average value over the current time window</span>
+            <span class="p">{</span> <span class="n">kTemperatureC</span><span class="p">,</span> <span class="n">DB_AGGREGATE_AVERAGE</span><span class="p">,</span>       <span class="s">&quot;temperature_C&quot;</span> <span class="p">},</span>
+            <span class="c1">// kDownsamplePressure_kPa: Calculate the average value over the current time window</span>
+            <span class="p">{</span> <span class="n">kPressure_kPa</span><span class="p">,</span> <span class="n">DB_AGGREGATE_AVERAGE</span><span class="p">,</span>       <span class="s">&quot;pressure_kPa&quot;</span> <span class="p">},</span>
+        <span class="p">};</span>
+
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_aggregates</span><span class="p">(</span>
+            <span class="o">&amp;</span><span class="n">StreamAggregateNode</span><span class="p">,</span>
+            <span class="n">StreamWindowNode</span><span class="p">,</span>
+            <span class="n">aggr_fields</span><span class="p">,</span>
+            <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">aggr_fields</span><span class="p">));</span>
+    <span class="p">}</span>
+
+    <span class="cm">/*</span>
+<span class="cm">    * Record aggregate calculation results into a database table named &quot;sensor_state&quot;.</span>
+<span class="cm">    * Choose a policy to control how the results are saved.</span>
+<span class="cm">    */</span>
+
+    <span class="n">db_table_output_policy_t</span> <span class="n">policy</span><span class="p">;</span>
+    <span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">policy</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="k">sizeof</span> <span class="n">policy</span><span class="p">);</span>
+
+    <span class="cm">/* With refresh policy, the `drill_state` table will contain one row per</span>
+<span class="cm">     * active spindle_id. A spindle&#39;s row is deleted if it stops producing data</span>
+<span class="cm">     * for more than 1 second. */</span>
+    <span class="n">policy</span><span class="p">.</span><span class="n">materialization_policy</span> <span class="o">=</span> <span class="n">DB_MATERIALIZE_REFRESH</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_table_output</span><span class="p">(</span>
+            <span class="o">&amp;</span><span class="n">StreamTableOutputNode</span><span class="p">,</span>
+            <span class="n">StreamAggregateNode</span><span class="p">,</span>
+            <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span>
+            <span class="s">&quot;drill_state&quot;</span><span class="p">,</span>
+            <span class="n">DB_CREATE_OR_OVERWRITE</span><span class="p">,</span>
+            <span class="o">&amp;</span><span class="n">policy</span><span class="p">,</span>
+            <span class="mi">10</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* With time series policy, the `drill_samples` table will contain one row</span>
+<span class="cm">     * per sensor. The `sample_value` column will contain the lastest 10000</span>
+<span class="cm">     * downsampled values for each spindle_id. */</span>
+    <span class="n">policy</span><span class="p">.</span><span class="n">materialization_policy</span> <span class="o">=</span> <span class="n">DB_MATERIALIZE_TIME_SERIES</span><span class="p">;</span>
+    <span class="n">policy</span><span class="p">.</span><span class="n">time_series_size</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">;</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_table_output</span><span class="p">(</span>
+            <span class="o">&amp;</span><span class="n">StreamTimeSeriesColumnsOutputNode</span><span class="p">,</span>
+            <span class="n">StreamTableOutputNode</span><span class="p">,</span>
+            <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">,</span>
+            <span class="s">&quot;drill_samples&quot;</span><span class="p">,</span>
+            <span class="n">DB_CREATE_OR_OVERWRITE</span><span class="p">,</span>
+            <span class="o">&amp;</span><span class="n">policy</span><span class="p">,</span>
+            <span class="mi">10</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot create `downsample` materialized view: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">Status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+        <span class="n">destroy_downsample</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Created `downsample` materialized view</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span> <span class="nf">destroy_downsample</span><span class="p">(</span><span class="k">struct</span> <span class="nc">downsample_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">db_stream_free_graph</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_disconnect</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">db_conn</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>A single stream processing environment is created to connect all the real-time
+streams and views in this example. Each stream or view must processed in a single thread, but the application defines which thread is responsible for each stream/view.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">drill_sensors</span></code> stream and <code class="docutils literal notranslate"><span class="pre">downsample</span></code> view will be processed synchronously in the main thread, so they are simply initialized after creating the shared environment.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">;</span>
+<span class="k">struct</span> <span class="nc">drill_sensors_t</span> <span class="n">drill_sensors</span><span class="p">;</span>
+<span class="k">struct</span> <span class="nc">downsample_t</span> <span class="n">downsample</span><span class="p">;</span>
+<span class="p">{</span>
+    <span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_environment</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream_env</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">EXIT_SUCCESS</span> <span class="o">!=</span> <span class="n">init_drill_sensors</span><span class="p">(</span><span class="o">&amp;</span><span class="n">drill_sensors</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">))</span> <span class="p">{</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">EXIT_SUCCESS</span> <span class="o">!=</span> <span class="n">init_downsample</span><span class="p">(</span><span class="o">&amp;</span><span class="n">downsample</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">,</span> <span class="n">EXAMPLE_DATABASE</span><span class="p">))</span> <span class="p">{</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <cite>overheat_filter</cite> real-time view is processed in a background thread, so a thread is spawned, after it is initialized:</p>
+<p>Process view in a background thread:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span> <span class="nc">overheat_filter_t</span> <span class="n">overheat_filter</span><span class="p">;</span>
+<span class="n">os_thread_t</span> <span class="o">*</span> <span class="n">overheat_filter_thread</span><span class="p">;</span>
+<span class="p">{</span>
+    <span class="cm">/* Initialize `overheat_filter` real-time view */</span>
+    <span class="k">static</span> <span class="k">const</span> <span class="n">db_float32_t</span> <span class="n">overheat_threshold</span> <span class="o">=</span> <span class="mf">75.0</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">EXIT_SUCCESS</span> <span class="o">!=</span> <span class="n">init_overheat_filter</span><span class="p">(</span><span class="o">&amp;</span><span class="n">overheat_filter</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">,</span> <span class="n">EXAMPLE_DATABASE</span><span class="p">,</span> <span class="n">overheat_threshold</span><span class="p">))</span> <span class="p">{</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Start a background thread to process the `overheat_filter` real-time view */</span>
+    <span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">os_thread_spawn</span><span class="p">(</span><span class="n">process_queued_input_task</span><span class="p">,</span> <span class="n">overheat_filter</span><span class="p">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">DEFAULT_STACK_SIZE</span><span class="p">,</span> <span class="n">OS_THREAD_JOINABLE</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">overheat_filter_thread</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The background thread executes a general function that can be used to process any real-time view:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span> <span class="kt">void</span> <span class="n">process_queued_input_task</span><span class="p">(</span><span class="kt">void</span> <span class="o">*</span> <span class="n">arg</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="cm">/* Dedicate this thread to stream processing */</span>
+    <span class="n">db_stream_graph_t</span> <span class="n">graph</span> <span class="o">=</span> <span class="p">(</span><span class="n">db_stream_graph_t</span> <span class="p">)</span><span class="n">arg</span><span class="p">;</span>
+    <span class="n">db_stream_process_queued_input</span><span class="p">(</span><span class="n">graph</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Before the application exits, it should free the stream processing environment after destroying the graph associated with each real-time stream or view:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+<span class="cm">/* Send a signal to finish processing through the graph */</span>
+<span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+<span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_finish_processing</span><span class="p">(</span><span class="n">overheat_filter</span><span class="p">.</span><span class="n">graph</span><span class="p">);</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="cm">/* Wait for the thread to exit */</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">os_thread_join</span><span class="p">(</span><span class="n">overheat_filter_thread</span><span class="p">);</span>
+    <span class="n">overheat_filter_thread</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="cm">/* The graph and filter state are now safe to destroy */</span>
+    <span class="n">destroy_overheat_filter</span><span class="p">(</span><span class="o">&amp;</span><span class="n">overheat_filter</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+        <span class="s">&quot;Could not stop running `overheat_filter` real-time view: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+        <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">get_db_error</span><span class="p">()).</span><span class="n">description</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/* Stop running `drill_sensors` real-time view */</span>
+<span class="n">destroy_drill_sensors</span><span class="p">(</span><span class="o">&amp;</span><span class="n">drill_sensors</span><span class="p">);</span>
+
+<span class="cm">/* Release stream environment, only after all related graphs are destroyed */</span>
+<span class="n">db_stream_free_environment</span><span class="p">(</span><span class="n">stream_env</span><span class="p">);</span>
+
+</pre></div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.2. Indistrial Drill Use Case</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="introduction.html">3.2.1. Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="industrial-drill-schema.html">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-sensor-data.html">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="htap-queries.html">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="industrial-drill-schema.html" title="3.2.2. Industrial Drill Schema"
+              >previous</a> |
+            <a href="process-sensor-data.html" title="3.2.4. Process Sensor Data"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

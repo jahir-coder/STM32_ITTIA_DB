@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.3. Database Specifications &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.4. Documentation Conventions" href="conventions.html" />
+    <link rel="prev" title="1.2. Development Options" href="development-options.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../index.html">
+            <img class="logo" src="../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="development-options.html" title="1.2. Development Options"
+             accesskey="P">previous</a>
+           |
+          <a href="conventions.html" title="1.4. Documentation Conventions"
+             accesskey="N">next</a>
+           |
+          <a href="../contents.html">Contents</a>
+           |
+          <a href="../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="database-specifications">
+<h1><span class="section-number">1.3. </span>Database Specifications<a class="headerlink" href="#database-specifications" title="Permalink to this headline">¶</a></h1>
+<p>This section lists the database specifications of <strong>ITTIA DB IoT</strong>™ in terms of supported platforms and features.</p>
+<div class="section" id="supported-platforms">
+<h2><span class="section-number">1.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Permalink to this headline">¶</a></h2>
+<p><strong>ITTIA DB IoT</strong>™ offers out-of-box support for vairous processors and operating systems.
+The Tables below provide a subset of supported target platforms. If a specific platform is not listed,
+contact your ITTIA representative to request support for a specific processor or operating system.</p>
+<table class="colwidths-given docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1.1: </span><span class="caption-text">Supported Processors</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 70%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Processor</p></th>
+<th class="head"><p>ITTIA DB IoT</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>    NXP i.MX</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    NXP Layerscape</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    Renesas RZ</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Texas Instruments</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Xilinx</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Altera</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    ARM</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Power Architecture</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Intel 32- and 64-bit</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Custom platform</p></td>
+<td><p>        ✓</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1.2: </span><span class="caption-text">Supported Operating Systems</span><a class="headerlink" href="#id2" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 70%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Operating System</p></th>
+<th class="head"><p>ITTIA DB IoT</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Host Platforms</strong></p></td>
+<td><p>    </p></td>
+</tr>
+<tr class="row-odd"><td><p>    Windows 7 and up</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Linux (various distributions)</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Target Platforms</strong></p></td>
+<td><p>    </p></td>
+</tr>
+<tr class="row-even"><td><p>    Windows 7 and up</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Linux (various distributions)</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    QNX</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    VxWorks</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    Azure RTOS</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    INTEGRITY</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    Nucleus</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    FreeRTOS</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    µC/OS Family</p></td>
+<td><p>        ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Custom OS or barebones</p></td>
+<td><p>        ✓</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section" id="supported-features">
+<h2><span class="section-number">1.3.2. </span>Supported Features<a class="headerlink" href="#supported-features" title="Permalink to this headline">¶</a></h2>
+<p><strong>ITTIA DB IoT</strong>™ offers out-of-box support of vairous data processing features for
+different workloads (e.g., Time Series, Streaming and Relational Data).
+The Table below provides a subset of the supported features.
+Contact your ITTIA representative to request support information for your specific data processing needs.</p>
+<table class="colwidths-given docutils align-default" id="id3">
+<caption><span class="caption-number">Table 1.3: </span><span class="caption-text">ITTIA DB IoT Database Features</span><a class="headerlink" href="#id3" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 70%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>ITTIA DB IoT</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Time Series</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Ingest series of timestamped values</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Query time series at point in time or range</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Join across time series by timestamp</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Stream Processing</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Continuously evaluate an SQL query</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-even"><td><p>    Filter an IoT Stream</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Apply time window to an IoT Stream</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Aggregate an IoT Stream</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Group an IoT Stream</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Join IoT Streams</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Security</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    AES-128, AES-256, custom storage encryption algorithms</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    SCRAM database authentication</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-even"><td><p>    SSL/TLS plugins for secure remote access and replication</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-odd"><td><p>    DB-SEAL database security agent</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SQL Highlights</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Runtime DDL</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-even"><td><p>    Foreign key constraints (with drop support)</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Full outer, cross joins</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-even"><td><p>    Union, except, intersect</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Case expressions</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-even"><td><p>    Identity columns (auto increment)</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Sequence generators</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-even"><td><p>    Parse, format, extract date/time</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Types</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    Integer, tinyint, smallint, bigint (signed and unsigned)</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    float32, float64, currency</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Unicode: UTF-8, UTF-16, UTF-32</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    date, time, datetime, timestamp</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    interval day to second (microsecond precision)</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    interval year to month</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    boolean</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    BLOB, varbinary</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>High Availability and Mirroring</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    Hot backup</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-even"><td><p>    Asynchronous bidirectional replication</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-odd"><td><p>    Synchronous replication on commit</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-even"><td><p>    RDBMS synchronization</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Integrity</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>    ACID transaction isolation and rollback</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>    Automatic crash recovery</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Multiple concurrency models</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-odd"><td><p>    CRC page/log verification</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Development Languages</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>    C</p></td>
+<td><p>                ✓</p></td>
+</tr>
+<tr class="row-even"><td><p>    Web services (HTTP)</p></td>
+<td><p>            Optional</p></td>
+</tr>
+<tr class="row-odd"><td><p>    ODBC, JDBC</p></td>
+<td><p>                 </p></td>
+</tr>
+<tr class="row-even"><td><p>    Python, PHP, Ruby, Lua</p></td>
+<td><p>                 </p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">1. General Information</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="introduction.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development-options.html">1.2. Development Options</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.3. Database Specifications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#supported-platforms">1.3.1. Supported Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#supported-features">1.3.2. Supported Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="conventions.html">1.4. Documentation Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report-bugs.html">1.5. Report Bugs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="copyright-notice.html">1.6. Copyright Notice</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="development-options.html" title="1.2. Development Options"
+              >previous</a> |
+            <a href="conventions.html" title="1.4. Documentation Conventions"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

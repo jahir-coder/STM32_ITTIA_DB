@@ -1,0 +1,8 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:102:19:HAL_CRYPEx_AESGCM_GenerateAuthTAG	10
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:214:19:HAL_CRYPEx_AESCCM_GenerateAuthTAG	9
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:334:19:HAL_CRYPEx_WrapKey	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:379:19:HAL_CRYPEx_UnwrapKey	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:440:19:HAL_CRYPEx_EncryptSharedKey	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:487:19:HAL_CRYPEx_DecryptSharedKey	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:539:26:CRYPEx_KeyDecrypt	13
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Drivers/STM32U5xx_HAL_Driver/Src/stm32u5xx_hal_cryp_ex.c:648:26:CRYPEx_KeyEncrypt	10

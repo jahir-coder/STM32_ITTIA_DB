@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.3.2. IoT Stream Embedded C API &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="5.3.2.1. Set up a Stream Processing Environment" href="environment.html" />
+    <link rel="prev" title="5.3.1. Time Series Storage C API" href="../c.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../../index.html">
+            <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="../c.html" title="5.3.1. Time Series Storage C API"
+             accesskey="P">previous</a>
+           |
+          <a href="environment.html" title="5.3.2.1. Set up a Stream Processing Environment"
+             accesskey="N">next</a>
+           |
+          <a href="../../../contents.html">Contents</a>
+           |
+          <a href="../../../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="iot-stream-embedded-c-api">
+<span id="api-stream-c"></span><h1><span class="section-number">5.3.2. </span>IoT Stream Embedded C API<a class="headerlink" href="#iot-stream-embedded-c-api" title="Permalink to this headline">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="environment.html">5.3.2.1. Set up a Stream Processing Environment</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="environment.html#initialize-stream-environment">5.3.2.1.1. Initialize Stream Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment.html#create-an-iot-stream">5.3.2.1.2. Create an IoT Stream</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pipeline.html">5.3.2.2. Create a Streaming Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="process.html">5.3.2.3. Process the Continuous Query Pipeline</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="process.html#create-a-callback-function">5.3.2.3.1. Create a Callback Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="process.html#query-processing">5.3.2.3.2. Query Processing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="operations.html">5.3.2.4. Additional Streaming Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="operations.html#aggregate-nodes-in-an-iot-stream">5.3.2.4.1. Aggregate Nodes in an IoT Stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html#create-a-time-window-for-an-iot-stream">5.3.2.4.2. Create a Time Window for an IoT Stream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html#join-iot-streams">5.3.2.4.3. Join IoT Streams</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stream-to-table.html">5.3.2.5. Stream to Table Connectivity</a></li>
+</ul>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../native-development/index.html">5.2. Building C API Programs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">5.3. ITTIA DB IoT C API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../c.html">5.3.1. Time Series Storage C API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.3.2. IoT Stream Embedded C API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="environment.html">5.3.2.1. Set up a Stream Processing Environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pipeline.html">5.3.2.2. Create a Streaming Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="process.html">5.3.2.3. Process the Continuous Query Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operations.html">5.3.2.4. Additional Streaming Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="stream-to-table.html">5.3.2.5. Stream to Table Connectivity</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../c/index.html">5.4. ITTIA DB IoT Tables C API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="../c.html" title="5.3.1. Time Series Storage C API"
+              >previous</a> |
+            <a href="environment.html" title="5.3.2.1. Set up a Stream Processing Environment"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

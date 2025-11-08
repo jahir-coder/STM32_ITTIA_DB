@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>ITTIA_DB_IoT_Industrial_Drills_Fx_SD</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+		<nature>com.st.stm32cube.ide.mcu.MCUProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCURootProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeIdeServicesRevAev2ProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUNonUnderRootProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeExampleProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUMultiCpuProjectNature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>ITTIA_DB_IoT_Industrial_Drills_Fx_SD.ioc</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/ITTIA_DB_IoT_Industrial_Drills_Fx_SD.ioc</locationURI>
+		</link>
+	</linkedResources>
+</projectDescription>

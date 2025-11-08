@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7.2. Database Storage Encryption &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8. Error Codes" href="../errors.html" />
+    <link rel="prev" title="7.1. Introduction" href="introduction.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../index.html">
+            <img class="logo" src="../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="introduction.html" title="7.1. Introduction"
+             accesskey="P">previous</a>
+           |
+          <a href="../errors.html" title="8. Error Codes"
+             accesskey="N">next</a>
+           |
+          <a href="../contents.html">Contents</a>
+           |
+          <a href="../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="database-storage-encryption">
+<h1><span class="section-number">7.2. </span>Database Storage Encryption<a class="headerlink" href="#database-storage-encryption" title="Permalink to this headline">¶</a></h1>
+<p>When an application opens an ITTIA database file directly, it has unrestricted
+access to all the data. To prevent unauthorized access, the database file can
+be encrypted using AES to protect the entire
+database file. Furthermore, Applications can also provide the database with an encryption
+callback functions to leverage hardware encryption and other algorithms.</p>
+<p>Database encryption protects the database data stored on a device from attacks
+and misuse. <strong>ITTIA DB IoT</strong>™ encryption and decryption is developed with
+performance in mind and has minimal performance impact for data management
+and processing. By default ITTIA uses AES 256 for stronger security, but AES 128
+is also supported, if a shorter key is required.</p>
+<div class="section" id="encrypt-a-database-file">
+<h2><span class="section-number">7.2.1. </span>Encrypt a Database File<a class="headerlink" href="#encrypt-a-database-file" title="Permalink to this headline">¶</a></h2>
+<p>To encrypt <a class="reference internal" href="../storage-engines/file.html#file-storage"><span class="std std-ref">On-Disk/Flash File Storage</span></a> database file, select the cipher and supply an
+encryption key when the database is opened or created as a local file. Here is an example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span> <span class="k">const</span> <span class="kt">char</span> <span class="n">encryption_key</span><span class="p">[</span><span class="mi">256</span> <span class="o">/</span> <span class="mi">8</span><span class="p">];</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">db_auth_info_t</span> <span class="n">db_auth_info</span> <span class="o">=</span> <span class="p">{</span> <span class="n">DB_CIPHER_NONE</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span> <span class="p">};</span>
+
+<span class="n">db_auth_info</span><span class="p">.</span><span class="n">cipher_type</span> <span class="o">=</span> <span class="n">DB_CIPHER_AES256_CTR</span><span class="p">;</span>
+<span class="n">db_auth_info</span><span class="p">.</span><span class="n">cipher_data</span> <span class="o">=</span> <span class="n">encryption_key</span><span class="p">;</span>
+<span class="n">db_auth_info</span><span class="p">.</span><span class="n">cipher_data_size</span> <span class="o">=</span> <span class="k">sizeof</span> <span class="n">encryption_key</span><span class="p">;</span>
+
+<span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_open_iot_file_storage</span><span class="p">(</span>
+    <span class="s">&quot;example.ittiadb&quot;</span><span class="p">,</span>    <span class="c1">// File name</span>
+    <span class="nb">NULL</span><span class="p">,</span>                 <span class="c1">// Alias</span>
+    <span class="n">DB_OPEN_OR_CREATE</span><span class="p">,</span>    <span class="c1">// Flags</span>
+    <span class="n">DB_DEF_PAGE_SIZE</span><span class="p">,</span>     <span class="c1">// Page size</span>
+    <span class="nb">NULL</span><span class="p">,</span>                 <span class="c1">// Storage cache memory segment</span>
+    <span class="mi">128</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span>           <span class="c1">// Storage cache size</span>
+    <span class="o">&amp;</span><span class="n">db_auth_info</span><span class="p">);</span>       <span class="c1">// Authentication info</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="c1">// ...</span>
+    <span class="c1">// Any thread may connect to the storage until it is closed</span>
+    <span class="c1">// ...</span>
+
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_close_storage</span><span class="p">(</span><span class="s">&quot;example.ittiadb&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>For the DB_CIPHER_AES128_CTR and DB_CIPHER_AES256_CTR ciphers, the encryption
+key can be any plain data type with a sufficiently large size and stable binary
+format.</p>
+<p>After applying encryption, any attempt to open the database file without supplying the correct
+encryption key will fail with an <code class="docutils literal notranslate"><span class="pre">DB_ESTORAGE</span></code> error.</p>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">7. Security</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="introduction.html">7.1. Introduction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">7.2. Database Storage Encryption</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#encrypt-a-database-file">7.2.1. Encrypt a Database File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="introduction.html" title="7.1. Introduction"
+              >previous</a> |
+            <a href="../errors.html" title="8. Error Codes"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

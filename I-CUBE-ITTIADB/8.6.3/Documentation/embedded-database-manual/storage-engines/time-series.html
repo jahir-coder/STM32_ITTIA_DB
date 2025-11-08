@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.4. Time Series &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. APIs &amp; Drivers" href="../api/index.html" />
+    <link rel="prev" title="4.3. In-Memory IoT Stream Processing" href="iot-stream.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../index.html">
+            <img class="logo" src="../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="iot-stream.html" title="4.3. In-Memory IoT Stream Processing"
+             accesskey="P">previous</a>
+           |
+          <a href="../api/index.html" title="5. APIs &amp; Drivers"
+             accesskey="N">next</a>
+           |
+          <a href="../contents.html">Contents</a>
+           |
+          <a href="../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="time-series">
+<h1><span class="section-number">4.4. </span>Time Series<a class="headerlink" href="#time-series" title="Permalink to this headline">¶</a></h1>
+<p>ITTIA DB time series is a first-class data type that offers an optimized
+method to store and query sequences of timestamp/value pairs. Many time series
+can be stored in the same database file.</p>
+<p>Each time series can be stored either in a <em>time series column</em> of a table, or
+alternatively as a stand-alone <em>time series entity</em>. The best choice depends
+on how the time series will be accessed.</p>
+<p>Use a <em>time series column</em> to manage a large number of sequences that must be
+organized according to a variety of criteria. Use <em>time series entities</em> to
+manage a limited number of sequences that are identified by name.</p>
+<div class="section" id="time-series-entities">
+<span id="id1"></span><h2><span class="section-number">4.4.1. </span>Time Series Entities<a class="headerlink" href="#time-series-entities" title="Permalink to this headline">¶</a></h2>
+<div class="align-center figure align-default" id="id2">
+<img alt="../_images/time-series-entities.drawio.svg" src="../_images/time-series-entities.drawio.svg" /><p class="caption"><span class="caption-number">Figure 4.5: </span><span class="caption-text">Time Series Entities</span><a class="headerlink" href="#id2" title="Permalink to this image">¶</a></p>
+</div>
+<p>A <em>time series entity</em> stores a sequence of timestamp/value pairs as a named
+database object. Time Series entities have the following benefits:</p>
+<p>1. Create and access time series with a lightweight C API.
+1. Query data across multiple time series.
+2. Ingest values for out-of-order timestamps.
+3. Overwrite values at previously ingested timestamps.
+4. Automatic wrap around (global).</p>
+<p>A time series entity is created by the <code class="docutils literal notranslate"><span class="pre">db_open_time_series</span></code> function if it does not already exist.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">db_time_series_t</span> <span class="n">series</span><span class="p">;</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_open_time_series</span><span class="p">(</span><span class="o">&amp;</span><span class="n">series</span><span class="p">,</span> <span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_FLOAT32</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>For more information, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../tutorial/application-development/time-series.html#tutorial-time-series-entities"><span class="std std-ref">Time Series Storage API</span></a></p></li>
+<li><p><a class="reference internal" href="../api/iot/c.html#api-time-series-c"><span class="std std-ref">Time Series Storage C API</span></a></p></li>
+</ul>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. Database Engines</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="introduction.html">4.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file.html">4.2. On-Disk/Flash File Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iot-stream.html">4.3. In-Memory IoT Stream Processing</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.4. Time Series</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#time-series-entities">4.4.1. Time Series Entities</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="iot-stream.html" title="4.3. In-Memory IoT Stream Processing"
+              >previous</a> |
+            <a href="../api/index.html" title="5. APIs &amp; Drivers"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

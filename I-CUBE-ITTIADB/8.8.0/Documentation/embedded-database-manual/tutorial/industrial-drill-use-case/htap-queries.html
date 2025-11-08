@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2.5. HTAP Queries &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.3. Shared Access" href="../mvcc/index.html" />
+    <link rel="prev" title="3.2.4. Process Sensor Data" href="process-sensor-data.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="process-sensor-data.html" title="3.2.4. Process Sensor Data"
+             accesskey="P">previous</a>
+           |
+          <a href="../mvcc/index.html" title="3.3. Shared Access"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="htap-queries">
+<h1><span class="section-number">3.2.5. </span>HTAP Queries<a class="headerlink" href="#htap-queries" title="Permalink to this headline">¶</a></h1>
+<p>In the main loop, the <code class="docutils literal notranslate"><span class="pre">overheat_filter</span></code> real-time view is logging high
+temperature events to the <code class="docutils literal notranslate"><span class="pre">event_log</span></code> table. These can be read at any time by
+querying the table:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+<span class="n">db_cursor_t</span> <span class="n">cursor</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;event_log&quot;</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+<span class="c1">// Insert</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">NULL</span> <span class="o">==</span> <span class="n">cursor</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">result</span><span class="p">)</span> <span class="p">{</span>
+    <span class="cm">/* Associate each column with a local variable */</span>
+    <span class="kt">int32_t</span> <span class="n">source_id</span><span class="p">;</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">event_time</span><span class="p">;</span>
+    <span class="c1">//char time_str[30];</span>
+    <span class="kt">uint8_t</span> <span class="n">severity_code</span><span class="p">;</span>
+    <span class="n">db_utf8_t</span> <span class="n">message</span><span class="p">[</span><span class="mi">400</span><span class="o">+</span><span class="mi">1</span><span class="p">];</span>
+    <span class="n">db_len_t</span> <span class="n">message_ind</span><span class="p">;</span>
+
+    <span class="n">db_bind_t</span> <span class="n">binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">DB_BIND_VAR</span>    <span class="p">(</span><span class="n">kEventLogSourceId</span><span class="p">,</span>     <span class="n">DB_VARTYPE_SINT32</span><span class="p">,</span>         <span class="n">source_id</span>                  <span class="p">),</span>
+        <span class="n">DB_BIND_VAR</span>    <span class="p">(</span><span class="n">kEventLogEventTime</span><span class="p">,</span>    <span class="n">DB_VARTYPE_TIMESTAMP_USEC</span><span class="p">,</span> <span class="n">event_time</span>                 <span class="p">),</span>
+        <span class="c1">//DB_BIND_STR    (kEventLogEventTime,    DB_VARTYPE_ANSISTR,        time_str                   ),</span>
+        <span class="n">DB_BIND_VAR</span>    <span class="p">(</span><span class="n">kEventLogSeverityCode</span><span class="p">,</span> <span class="n">DB_VARTYPE_UINT8</span><span class="p">,</span>          <span class="n">severity_code</span>              <span class="p">),</span>
+        <span class="n">DB_BIND_STR_IND</span><span class="p">(</span><span class="n">kEventLogMessage</span><span class="p">,</span>      <span class="n">DB_VARTYPE_ANSISTR</span><span class="p">,</span>        <span class="n">message</span><span class="p">,</span>      <span class="o">&amp;</span><span class="n">message_ind</span> <span class="p">),</span>
+    <span class="p">};</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">db_bind_columns</span><span class="p">(</span>
+        <span class="n">cursor</span><span class="p">,</span>               <span class="c1">// Cursor handle</span>
+        <span class="n">binds</span><span class="p">,</span>                <span class="c1">// Column bindings array</span>
+        <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">binds</span><span class="p">),</span>  <span class="c1">// Evaluates to `4`</span>
+        <span class="mi">1</span><span class="p">,</span>                    <span class="c1">// Use single-row binding</span>
+        <span class="mi">0</span><span class="p">,</span>                    <span class="c1">// Ignored for single-row binding</span>
+        <span class="nb">NULL</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">result</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">db_set_position</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">DB_SEEK_BEFORE_FIRST</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">result</span><span class="p">)</span> <span class="p">{</span>
+        <span class="cm">/* Read query results, one row at a time */</span>
+        <span class="kt">size_t</span> <span class="n">rows_fetched</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">db_fetch_scroll</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">DB_SEEK_NEXT</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">))</span>
+        <span class="p">{</span>
+            <span class="n">db_timestamp_t</span> <span class="n">timestamp</span><span class="p">;</span>
+            <span class="n">db_timestamp_from_usec</span><span class="p">(</span><span class="o">&amp;</span><span class="n">timestamp</span><span class="p">,</span> <span class="n">event_time</span><span class="p">);</span>
+            <span class="n">printf</span><span class="p">(</span><span class="s">&quot;source_id=%d, event_time=%d-%02u-%02u %02d:%02u:%02u.%06u, severity_code=%d, message=%*s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">source_id</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">year</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">month</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">day</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">hour</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">minute</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">second</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">microsec</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">severity_code</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">size_t</span><span class="p">)</span><span class="n">message_ind</span><span class="p">,</span> <span class="n">message</span><span class="p">);</span>
+            <span class="o">++</span><span class="n">rows_fetched</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_commit_tx</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">DB_DEFAULT_COMPLETION</span><span class="p">);</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Query read %d rows</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">rows_fetched</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Release memory used to access the table */</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAIL</span> <span class="o">==</span> <span class="n">db_close_cursor</span><span class="p">(</span><span class="n">cursor</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The results of the <code class="docutils literal notranslate"><span class="pre">downsample</span></code> real-time view are output into the
+<code class="docutils literal notranslate"><span class="pre">drill_samples</span></code> table. The following code sample reads up to 10 rows from the
+<code class="docutils literal notranslate"><span class="pre">drill_samples</span></code> table, one row for each drill spindle:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">db_cursor_t</span> <span class="n">table_cursor</span><span class="p">;</span>
+<span class="n">table_cursor</span> <span class="o">=</span> <span class="n">db_open_table_cursor</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;drill_samples&quot;</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+<span class="cm">/* Destination arrays for spindle_id numbers and time series locator handles */</span>
+<span class="cp">#define kRowSetSize 10</span>
+<span class="kt">uint32_t</span>         <span class="n">spindle_id_array</span>   <span class="p">[</span><span class="n">kRowSetSize</span><span class="p">];</span>
+<span class="n">db_time_series_t</span> <span class="n">temperature_C_array</span><span class="p">[</span><span class="n">kRowSetSize</span><span class="p">];</span>
+<span class="kt">size_t</span>           <span class="n">rows_fetched</span><span class="p">;</span>
+
+<span class="n">db_result_t</span> <span class="n">result</span><span class="p">;</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">NULL</span> <span class="o">==</span> <span class="n">table_cursor</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span> <span class="p">{</span>
+    <span class="n">db_bind_t</span> <span class="n">binds</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">kDownsampleSpindleId</span><span class="p">,</span> <span class="n">DB_VARTYPE_UINT32</span><span class="p">,</span> <span class="n">spindle_id_array</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+        <span class="n">DB_BIND_VAR</span><span class="p">(</span><span class="n">kDownsampleTemperatureC</span><span class="p">,</span> <span class="n">DB_VARTYPE_TIME_SERIES</span><span class="p">,</span> <span class="n">temperature_C_array</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+    <span class="p">};</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">db_bind_columns</span><span class="p">(</span>
+        <span class="n">table_cursor</span><span class="p">,</span>          <span class="c1">// Cursor handle</span>
+        <span class="n">binds</span><span class="p">,</span>                 <span class="c1">// Column bindings array</span>
+        <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">binds</span><span class="p">),</span>   <span class="c1">// Evaluates to `2`</span>
+        <span class="n">kRowSetSize</span><span class="p">,</span>           <span class="c1">// Number of array elements</span>
+        <span class="n">DB_ROW_BIND_BY_COLUMN</span><span class="p">,</span> <span class="c1">// Bind each column independently</span>
+        <span class="o">&amp;</span><span class="n">rows_fetched</span><span class="p">);</span>        <span class="c1">// Destination for number of rows fetched</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">==</span> <span class="n">result</span><span class="p">)</span> <span class="p">{</span>
+        <span class="cm">/* Read up to kRowSetSize rows into local arrays */</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">db_fetch_scroll</span><span class="p">(</span><span class="n">table_cursor</span><span class="p">,</span> <span class="n">DB_SEEK_NEXT</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_commit_tx</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">DB_DEFAULT_COMPLETION</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="cm">/* Release memory used to access the table */</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAIL</span> <span class="o">==</span> <span class="n">db_close_cursor</span><span class="p">(</span><span class="n">table_cursor</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">drill_samples</span></code> table contains two time series columns. The contents of a
+time series stored in the table, at a given column and row, can be accessed
+through the object locator handles read in the code above.</p>
+<p>For example, the latest value and timestamp for the <code class="docutils literal notranslate"><span class="pre">temperature_C</span></code> time
+series column can be read for each row in the table:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* All temperature_C time series were previously read into:</span>
+<span class="cm"> *</span>
+<span class="cm"> * uint32_t         spindle_id_array   [rows_fetched];</span>
+<span class="cm"> * db_time_series_t temperature_C_array[rows_fetched];</span>
+<span class="cm"> */</span>
+<span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows_fetched</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">const</span> <span class="kt">uint32_t</span> <span class="n">spindle_id</span> <span class="o">=</span> <span class="n">spindle_id_array</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+    <span class="k">const</span> <span class="n">db_time_series_t</span> <span class="n">temperature_C</span> <span class="o">=</span> <span class="n">temperature_C_array</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+
+    <span class="cm">/* Read the number of timestamp/value pairs in the series. */</span>
+    <span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+    <span class="kt">int64_t</span> <span class="n">cardinality</span><span class="p">;</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_time_series_get_cardinality</span><span class="p">(</span><span class="n">temperature_C</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">cardinality</span><span class="p">);</span>
+
+    <span class="n">db_timestamp_usec_t</span> <span class="n">timestamp</span><span class="p">;</span>
+    <span class="n">db_float32_t</span> <span class="n">value</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">cardinality</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="cm">/* Read the current value of the series */</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">db_time_series_get_float32</span><span class="p">(</span><span class="n">temperature_C</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">timestamp</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">value</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">cardinality</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;spindle_id=%d, temperature_C[]=%g, cardinality(temperature_C)=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">spindle_id</span><span class="p">,</span>
+            <span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">value</span><span class="p">,</span>
+            <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">cardinality</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;spindle_id=%d, temperature_C[]=null, cardinality(temperature_C)=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">spindle_id</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">cardinality</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot read latest time series value: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Alternately, the entire history of timestamp/value pairs can be read from the
+<code class="docutils literal notranslate"><span class="pre">temperature_C</span></code> time series column, for each row the table:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* All temperature_C time series were previously read into:</span>
+<span class="cm"> *</span>
+<span class="cm"> * uint32_t         spindle_id_array   [rows_fetched];</span>
+<span class="cm"> * db_time_series_t temperature_C_array[rows_fetched];</span>
+<span class="cm"> */</span>
+<span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows_fetched</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">const</span> <span class="kt">uint32_t</span> <span class="n">spindle_id</span> <span class="o">=</span> <span class="n">spindle_id_array</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+    <span class="k">const</span> <span class="n">db_time_series_t</span> <span class="n">temperature_C</span> <span class="o">=</span> <span class="n">temperature_C_array</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+
+<span class="cp">#define kArraySize 10</span>
+    <span class="n">dbstatus_t</span> <span class="n">value_count</span><span class="p">;</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">end_time</span> <span class="o">=</span> <span class="n">DB_MAX_TIMESTAMP_USEC</span><span class="p">;</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">next_begin_time</span> <span class="o">=</span> <span class="n">DB_MIN_TIMESTAMP_USEC</span><span class="p">;</span>
+    <span class="cm">/* Read the latest new rows */</span>
+    <span class="k">do</span> <span class="p">{</span>
+        <span class="n">db_timestamp_usec_t</span> <span class="n">timestamp_array</span><span class="p">[</span><span class="n">kArraySize</span><span class="p">];</span>
+        <span class="n">db_float32_t</span>        <span class="n">value_array</span><span class="p">[</span><span class="n">kArraySize</span><span class="p">];</span>
+
+        <span class="n">db_timestamp_usec_t</span> <span class="n">begin_time</span> <span class="o">=</span> <span class="n">next_begin_time</span><span class="p">;</span>
+        <span class="c1">// Read timestamp/value pairs between begin_time and end_time</span>
+        <span class="n">value_count</span> <span class="o">=</span> <span class="n">db_query_time_series_range_float32</span><span class="p">(</span>
+            <span class="n">temperature_C</span><span class="p">,</span>
+            <span class="n">begin_time</span><span class="p">,</span>      <span class="c1">// start timestamp, inclusive</span>
+            <span class="n">end_time</span><span class="p">,</span>        <span class="c1">// end timestamp, exclusive</span>
+            <span class="n">timestamp_array</span><span class="p">,</span> <span class="c1">// [out] destination for timestamp data</span>
+            <span class="n">value_array</span><span class="p">,</span>     <span class="c1">// [out] destination for value data</span>
+            <span class="n">kArraySize</span><span class="p">,</span>      <span class="c1">// maximum number of timestamp/value pairs to read</span>
+            <span class="o">&amp;</span><span class="n">next_begin_time</span> <span class="c1">// [out] start timestamp for next batch, if successful</span>
+        <span class="p">);</span>
+
+        <span class="c1">// Print timestamp/value pairs</span>
+        <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">value_count</span><span class="p">;</span> <span class="o">++</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">db_timestamp_t</span> <span class="n">timestamp</span><span class="p">;</span>
+            <span class="n">db_timestamp_from_usec</span><span class="p">(</span><span class="o">&amp;</span><span class="n">timestamp</span><span class="p">,</span> <span class="n">timestamp_array</span><span class="p">[</span><span class="n">k</span><span class="p">]);</span>
+            <span class="n">printf</span><span class="p">(</span><span class="s">&quot;spindle_id=%d, temperature_C[timestamp &#39;%d-%02u-%02u %02d:%02u:%02u.%06u&#39;]=%g</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">spindle_id</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">year</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">month</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">date</span><span class="p">.</span><span class="n">day</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">hour</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">minute</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">datetime</span><span class="p">.</span><span class="n">time</span><span class="p">.</span><span class="n">second</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">timestamp</span><span class="p">.</span><span class="n">microsec</span><span class="p">,</span>
+                <span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">value_array</span><span class="p">[</span><span class="n">k</span><span class="p">]);</span>
+        <span class="p">}</span>
+
+        <span class="c1">// Iterate to read next batch of timestamp/value pairs</span>
+    <span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">value_count</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="n">value_count</span> <span class="o">==</span> <span class="n">kArraySize</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">value_count</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot read time series: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">value_count</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>When access to the time series data is no longer needed, the object locator
+handles must be closed to release internal resources:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* All temperature_C time series were previously read into:</span>
+<span class="cm"> *</span>
+<span class="cm"> * db_time_series_t temperature_C_array[rows_fetched];</span>
+<span class="cm"> */</span>
+<span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows_fetched</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_time_series</span><span class="p">(</span><span class="n">temperature_C_array</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+    <span class="n">temperature_C_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.2. Indistrial Drill Use Case</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="introduction.html">3.2.1. Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="industrial-drill-schema.html">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l3"><a class="reference internal" href="real-time-materialized-views.html">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-sensor-data.html">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="process-sensor-data.html" title="3.2.4. Process Sensor Data"
+              >previous</a> |
+            <a href="../mvcc/index.html" title="3.3. Shared Access"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

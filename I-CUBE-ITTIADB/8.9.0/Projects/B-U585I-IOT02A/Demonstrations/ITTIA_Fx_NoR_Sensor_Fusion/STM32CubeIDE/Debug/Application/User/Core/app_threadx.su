@@ -1,0 +1,3 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/Core/Src/app_threadx.c:67:6:App_ThreadX_Init	24	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/Core/Src/app_threadx.c:84:6:MX_ThreadX_Init	8	static
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/Core/Src/app_threadx.c:100:5:_gettimeofday	32	static

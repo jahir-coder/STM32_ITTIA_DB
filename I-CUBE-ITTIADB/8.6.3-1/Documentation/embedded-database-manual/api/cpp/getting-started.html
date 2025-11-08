@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.5.1. Getting Started &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5.5.2. Database Design" href="database-design.html" />
+    <link rel="prev" title="5.5. ITTIA DB SQL C++ API" href="index.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="index.html" title="5.5. ITTIA DB SQL C++ API"
+             accesskey="P">previous</a>
+           |
+          <a href="database-design.html" title="5.5.2. Database Design"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="getting-started">
+<h1><span class="section-number">5.5.1. </span>Getting Started<a class="headerlink" href="#getting-started" title="Permalink to this headline">¶</a></h1>
+<p>This section describes how to connect to a database with the ITTIA DB IoT
+C++ API.</p>
+<div class="section" id="creating-and-opening-a-database">
+<span id="cpp-create-and-open-database"></span><h2><span class="section-number">5.5.1.1. </span>Creating and Opening a Database<a class="headerlink" href="#creating-and-opening-a-database" title="Permalink to this headline">¶</a></h2>
+<p>To use the ITTIA DB IoT C++ API, include the headers
+<code class="docutils literal notranslate"><span class="pre">storage/data/environment.h</span></code> and <code class="docutils literal notranslate"><span class="pre">storage/ittiadb/connection.h</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#include &lt;storage/data/environment.h&gt;</span>
+<span class="c1">#include &lt;storage/ittiadb/connection.h&gt;</span>
+</pre></div>
+</div>
+<p>The API is encapsulated in the <code class="docutils literal notranslate"><span class="pre">storage::data</span></code>, <code class="docutils literal notranslate"><span class="pre">storage::types</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">storage::ittiadb</span></code> namespaces.</p>
+<p>The database environment must be initialized before using any other
+functions, but only once.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">storage</span><span class="p">::</span><span class="n">data</span><span class="p">::</span><span class="n">Environment</span><span class="p">::</span><span class="n">init</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>A database is managed by a <code class="docutils literal notranslate"><span class="pre">storage::ittiadb::Connection</span></code> object. To
+create a database for the first time, use the object’s <code class="docutils literal notranslate"><span class="pre">open()</span></code>
+function.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">storage</span><span class="p">::</span><span class="n">ittiadb</span><span class="p">::</span><span class="n">Connection</span> <span class="n">db</span><span class="p">;</span>
+
+<span class="n">storage</span><span class="p">::</span><span class="n">ittiadb</span><span class="p">::</span><span class="n">Connection</span><span class="p">::</span><span class="n">FileStorageConfig</span> <span class="n">config</span><span class="p">;</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;phone_book.ittiadb&quot;</span><span class="p">,</span> <span class="n">storage</span><span class="p">::</span><span class="n">ittiadb</span><span class="p">::</span><span class="n">Connection</span><span class="p">::</span><span class="n">CreateAlways</span><span class="p">,</span> <span class="n">config</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Error creating database: &quot;</span>
+         <span class="o">&lt;&lt;</span> <span class="n">storage</span><span class="p">::</span><span class="n">data</span><span class="p">::</span><span class="n">Environment</span><span class="p">::</span><span class="n">error</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
+         <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If the file already exists, opening it with the
+Connection::CreateAlways mode will overwrite it.</p>
+</div>
+<p>To open an existing database, use the Connection::OpenExisting mode.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">storage</span><span class="p">::</span><span class="n">ittiadb</span><span class="p">::</span><span class="n">Connection</span> <span class="n">db</span><span class="p">;</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_OK</span> <span class="o">!=</span> <span class="n">db</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;phone_book.ittiadb&quot;</span><span class="p">,</span> <span class="n">storage</span><span class="p">::</span><span class="n">ittiadb</span><span class="p">::</span><span class="n">Connection</span><span class="p">::</span><span class="n">OpenExisting</span><span class="p">))</span> <span class="p">{</span>
+    <span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Error opening database: &quot;</span>
+         <span class="o">&lt;&lt;</span> <span class="n">storage</span><span class="p">::</span><span class="n">data</span><span class="p">::</span><span class="n">Environment</span><span class="p">::</span><span class="n">error</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
+         <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>When finished with the database, call <code class="docutils literal notranslate"><span class="pre">close()</span></code>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>The database will also close automatically when the <code class="docutils literal notranslate"><span class="pre">Connection</span></code>
+object is destroyed.</p>
+<span class="target" id="cpp-connect-to-memory"></span></div>
+<div class="section" id="error-handling">
+<span id="cpp-error-handling"></span><h2><span class="section-number">5.5.1.2. </span>Error Handling<a class="headerlink" href="#error-handling" title="Permalink to this headline">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#include &lt;storage/data/environment.h&gt;</span>
+</pre></div>
+</div>
+<p>Many errors can occur during a call to a C++ API function. Whether or
+not an error has occurred is indicated by the return value of the
+function, <code class="docutils literal notranslate"><span class="pre">db_result_t</span></code>, which can be either <code class="docutils literal notranslate"><span class="pre">DB_OK</span></code> (1) or
+<code class="docutils literal notranslate"><span class="pre">DB_FAIL</span></code> (0).</p>
+<p>When an error occurs, an error code is set that indicates the kind of
+error. The error code can be retrieved by calling
+<code class="docutils literal notranslate"><span class="pre">storage::data::Environment::error()</span></code>. The object returned has an
+error code, a name, and a description.</p>
+<p>When ITTIA DB SQL is configured for multi-user access,
+<code class="docutils literal notranslate"><span class="pre">storage::data::Environment::error()</span></code> is thread-safe. It will only
+report errors in API functions that have been called from the same
+thread.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Error codes are listed in the Error Handling section of the API
+Reference. The same error codes are used in both the C and C++ APIs.</p>
+</div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../native-development/index.html">5.2. Building C and C++ API Programs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../iot/index.html">5.3. ITTIA DB IoT C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c/index.html">5.4. ITTIA DB SQL C API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">5.5. ITTIA DB SQL C++ API</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.5.1. Getting Started</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#creating-and-opening-a-database">5.5.1.1. Creating and Opening a Database</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#error-handling">5.5.1.2. Error Handling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="database-design.html">5.5.2. Database Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="transactions.html">5.5.3. Transactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="table-cursors.html">5.5.4. C++ Table Cursors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="index.html" title="5.5. ITTIA DB SQL C++ API"
+              >previous</a> |
+            <a href="database-design.html" title="5.5.2. Database Design"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

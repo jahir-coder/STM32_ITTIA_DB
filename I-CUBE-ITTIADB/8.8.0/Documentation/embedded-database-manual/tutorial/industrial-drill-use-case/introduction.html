@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2.1. Introduction &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.2.2. Industrial Drill Schema" href="industrial-drill-schema.html" />
+    <link rel="prev" title="3.2. Indistrial Drill Use Case" href="index.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="index.html" title="3.2. Indistrial Drill Use Case"
+             accesskey="P">previous</a>
+           |
+          <a href="industrial-drill-schema.html" title="3.2.2. Industrial Drill Schema"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="introduction">
+<h1><span class="section-number">3.2.1. </span>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h1>
+<p>Device manufacturers must design software to process time series data in real time:</p>
+<ul class="simple">
+<li><p>High volume of data must be processed with high throughput</p></li>
+<li><p>For real time events, must react with low latency</p></li>
+<li><p>Many decisions need to be made concurrently in multiple threads/tasks/processes</p></li>
+<li><p>Capture processing results to local flash media</p></li>
+<li><p>Connect devices to distribute data</p></li>
+<li><p>Secure device data from cyber attack with intelligent agent</p></li>
+</ul>
+<p>In industrial automation, complex machines continuously produce and consume data about a series of real-world tasks. For example, an industrial drilling machine must monitor the temperature of the drill bit and apply a cooling fluid to prevent overheating. If the temperature exceeds a certain threshold, the machine must stop operating to protect the equipment. After a certain amount of use, the drill bit must be replaced and other maintenance must be performed from time to time.</p>
+<p>Many of these activities can be automated by embedded software installed on the industrial drill. In this section, ITTIA DB SQL is used to monitor drill bit temperature and cooling fluid pressure, log significant events, such as overheating, and analyze stored data for preventative maintenance:</p>
+<ul class="simple">
+<li><p>Measure temperature and pressure at a high sample rate.</p></li>
+<li><p>Update recorded sample values once per second.</p></li>
+<li><p>Respond to high temperature events with predictable, low latency.</p></li>
+<li><p>Query an event log.</p></li>
+</ul>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.2. Indistrial Drill Use Case</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.2.1. Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="industrial-drill-schema.html">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l3"><a class="reference internal" href="real-time-materialized-views.html">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-sensor-data.html">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="htap-queries.html">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="index.html" title="3.2. Indistrial Drill Use Case"
+              >previous</a> |
+            <a href="industrial-drill-schema.html" title="3.2.2. Industrial Drill Schema"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

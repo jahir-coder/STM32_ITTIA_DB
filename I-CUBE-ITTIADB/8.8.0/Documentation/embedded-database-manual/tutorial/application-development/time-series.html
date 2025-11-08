@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.1.1. Time Series Storage API &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.2. Indistrial Drill Use Case" href="../industrial-drill-use-case/index.html" />
+    <link rel="prev" title="3.1. Application Development" href="index.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="index.html" title="3.1. Application Development"
+             accesskey="P">previous</a>
+           |
+          <a href="../industrial-drill-use-case/index.html" title="3.2. Indistrial Drill Use Case"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="time-series-storage-api">
+<span id="tutorial-time-series-entities"></span><h1><span class="section-number">3.1.1. </span>Time Series Storage API<a class="headerlink" href="#time-series-storage-api" title="Permalink to this headline">¶</a></h1>
+<p>The following C example demonstrates the use of ITTIA DB IoT by ingesting 1,000
+values into a time series in a persistent storage, then reading the values
+stored between two timestamps.</p>
+<p>Include the <cite>&lt;ittia/db/db_iot_storage.h&gt;</cite> header:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_iot_storage.h&gt;</span><span class="cp"></span>
+
+<span class="cp">#define kMaxReadCount 100</span>
+</pre></div>
+</div>
+<p>Initialize the ITTIA DB IoT library before using any other API functions:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">db_init_ex</span><span class="p">(</span><span class="n">DB_API_VER</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>When using ITTIA DB IoT with a real-time operating system, call <cite>db_init_ex</cite>
+before starting the RTOS kernel. All other API functions must only be called
+after starting the RTOS kernel.</p>
+<p>After mounting the storage media, create or open a database with a file name:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Create or open a database stored as file */</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_open_iot_file_storage</span><span class="p">(</span>
+    <span class="s">&quot;example.ittiadb&quot;</span><span class="p">,</span> <span class="cm">/* file_name */</span>
+    <span class="s">&quot;main&quot;</span><span class="p">,</span>            <span class="cm">/* alias */</span>
+    <span class="n">DB_OPEN_OR_CREATE</span><span class="p">,</span> <span class="cm">/* flags */</span>
+    <span class="n">DB_DEF_PAGE_SIZE</span><span class="p">,</span>  <span class="cm">/* page_size */</span>
+    <span class="nb">NULL</span><span class="p">,</span>              <span class="cm">/* storage_cache_segment */</span>
+    <span class="mi">128</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span>          <span class="cm">/* storage_cache_size */</span>
+    <span class="nb">NULL</span><span class="p">);</span>             <span class="cm">/* auth_info */</span>
+
+</pre></div>
+</div>
+<p>Connect in each task or thread that will access the database:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Connect to the database */</span>
+<span class="n">db_t</span> <span class="n">db_conn</span><span class="p">;</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;main&quot;</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+<span class="cm">/* Open a time series entity by name */</span>
+<span class="n">db_time_series_t</span> <span class="n">series</span><span class="p">;</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_open_time_series</span><span class="p">(</span><span class="o">&amp;</span><span class="n">series</span><span class="p">,</span> <span class="n">db_conn</span><span class="p">,</span> <span class="s">&quot;temperature&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_FLOAT32</span><span class="p">);</span>
+
+<span class="cm">/* Assign the initial timestamp to a specific date and time */</span>
+<span class="k">static</span> <span class="k">const</span> <span class="n">db_timestamp_t</span> <span class="n">kStartTime</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span> <span class="p">{</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span> <span class="p">},</span> <span class="p">{</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span> <span class="p">}</span> <span class="p">},</span> <span class="mi">0</span> <span class="p">};</span>
+<span class="n">db_timestamp_usec_t</span> <span class="n">sample_time_usec</span><span class="p">;</span>
+<span class="n">db_timestamp_to_usec</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sample_time_usec</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">kStartTime</span><span class="p">);</span>
+
+<span class="cm">/* Ingest time series into storage */</span>
+<span class="n">db_float32_t</span> <span class="n">value</span> <span class="o">=</span> <span class="mf">123.4</span><span class="p">;</span>
+<span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">kMaxReadCount</span><span class="o">*</span><span class="mi">10</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">){</span>
+    <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_time_series_put_float32</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">sample_time_usec</span><span class="o">++</span><span class="p">,</span> <span class="n">value</span><span class="o">++</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/* Define a start(optional) and stop time(optional) for a time-series query */</span>
+<span class="n">dbstatus_t</span> <span class="n">value_count</span><span class="p">;</span>
+<span class="k">static</span> <span class="k">const</span> <span class="n">db_timestamp_t</span> <span class="n">kStopTime</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span> <span class="p">{</span> <span class="mi">2020</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span> <span class="p">},</span> <span class="p">{</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span> <span class="p">}</span> <span class="p">},</span> <span class="mi">0</span> <span class="p">};</span>
+<span class="n">db_timestamp_usec_t</span> <span class="n">begin_time</span><span class="p">,</span> <span class="n">end_time</span><span class="p">;</span>
+<span class="n">db_timestamp_to_usec</span><span class="p">(</span><span class="o">&amp;</span><span class="n">begin_time</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">kStartTime</span><span class="p">);</span>
+<span class="n">db_timestamp_to_usec</span><span class="p">(</span><span class="o">&amp;</span><span class="n">end_time</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">kStopTime</span><span class="p">);</span>
+
+<span class="cm">/* Query a time series */</span>
+<span class="k">do</span> <span class="p">{</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">timestamp_array</span><span class="p">[</span><span class="n">kMaxReadCount</span><span class="p">];</span>
+    <span class="n">db_float32_t</span> <span class="n">value_array</span><span class="p">[</span><span class="n">kMaxReadCount</span><span class="p">];</span>
+    <span class="n">db_timestamp_usec_t</span> <span class="n">next_begin_time</span><span class="p">;</span>
+    <span class="n">value_count</span> <span class="o">=</span> <span class="n">db_query_time_series_range_float32</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">begin_time</span><span class="p">,</span> <span class="n">end_time</span><span class="p">,</span>
+                        <span class="n">timestamp_array</span><span class="p">,</span> <span class="n">value_array</span><span class="p">,</span> <span class="n">kMaxReadCount</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">next_begin_time</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">value_count</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">printf</span><span class="p">(</span><span class="s">&quot;temperature: </span><span class="se">\t</span><span class="s">Timestamp- %u</span><span class="se">\t</span><span class="s"> Value- %g</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+               <span class="n">timestamp_array</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+               <span class="n">value_array</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+    <span class="p">}</span>
+    <span class="n">begin_time</span> <span class="o">=</span> <span class="n">next_begin_time</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">value_count</span> <span class="o">==</span> <span class="n">kMaxReadCount</span><span class="p">);</span>
+
+<span class="cm">/* Clean up database resources */</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_time_series</span><span class="p">(</span><span class="n">series</span><span class="p">);</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_disconnect</span><span class="p">(</span><span class="n">db_conn</span><span class="p">);</span>
+<span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="s">&quot;example.ittiadb&quot;</span><span class="p">);</span>
+
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>To aid legibility, <strong>this example does not handle errors</strong>. Checking the
+return value of all ITTIA C API function calls is strongly recommended.</p>
+</div>
+<p>The output of the code is shown below.</p>
+<a class="align-center reference internal image-reference" href="../../_images/time_series_docs_tutorial.png"><img alt="Time Series Storage API Tutorial" class="align-center" src="../../_images/time_series_docs_tutorial.png" style="width: 75%;" /></a>
+<p>To learn more, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../storage-engines/time-series.html#time-series-entities"><span class="std std-ref">Time Series Entities</span></a></p></li>
+</ul>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.1. Application Development</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.1.1. Time Series Storage API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../industrial-drill-use-case/index.html">3.2. Indistrial Drill Use Case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="index.html" title="3.1. Application Development"
+              >previous</a> |
+            <a href="../industrial-drill-use-case/index.html" title="3.2. Indistrial Drill Use Case"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

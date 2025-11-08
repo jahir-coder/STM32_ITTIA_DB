@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2.2. Industrial Drill Schema &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3.2.3. Real-Time Materialized Views" href="real-time-materialized-views.html" />
+    <link rel="prev" title="3.2.1. Introduction" href="introduction.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="introduction.html" title="3.2.1. Introduction"
+             accesskey="P">previous</a>
+           |
+          <a href="real-time-materialized-views.html" title="3.2.3. Real-Time Materialized Views"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="industrial-drill-schema">
+<h1><span class="section-number">3.2.2. </span>Industrial Drill Schema<a class="headerlink" href="#industrial-drill-schema" title="Permalink to this headline">¶</a></h1>
+<img alt="Schema E/R Diagram" class="align-center" src="../../_images/industrial-drill-schema.drawio.svg" /><p>IoT streams:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">drill_sensors</span></code></p></li>
+</ul>
+<p>Real-time materialized views:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">overheat_filter</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">downsample</span></code></p></li>
+</ul>
+<p>Tables:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">event_sources</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">event_log</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drill_state</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drill_samples</span></code></p></li>
+</ul>
+<p>Time series columns:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">drill_samples.temperature_C</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drill_samples.pressure_kPa</span></code></p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">spindle_id</span></code> column drill distinguishes multiple spindle heads. The
+example simulates a three-prong drill with spindle IDs 1, 2, and 3.
+Temperature is measured in degrees Celsius (°C), pressure in kilopascals
+(kPa).</p>
+<p>The following code sample creates the <code class="docutils literal notranslate"><span class="pre">event_log</span></code> and <code class="docutils literal notranslate"><span class="pre">event_sources</span></code> tables:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">schema_statements</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s">&quot;create table event_sources (</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  source_id integer</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;    generated by default as identity (start with 1)</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;    primary key,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  hostname varchar(256) not null,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  service varchar(256) not null,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  facility_code uint8 not null,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  constraint IX1</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;    unique (hostname, service)</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;)&quot;</span><span class="p">,</span>
+    <span class="s">&quot;create table event_log (</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  source_id integer,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  event_time timestamp,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  severity_code uint8 not null,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  message nvarchar(400) not null,</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  primary key (source_id, event_time),</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;  constraint FK1</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;    foreign key (source_id)</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;    references event_sources (source_id)</span><span class="se">\n</span><span class="s">&quot;</span>
+    <span class="s">&quot;)&quot;</span>
+<span class="p">};</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">schema_statements</span><span class="p">);</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span> <span class="n">statement</span> <span class="o">=</span> <span class="n">schema_statements</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+
+    <span class="cm">/* Validate SQL syntax */</span>
+    <span class="n">db_cursor_t</span> <span class="n">sql_cursor</span><span class="p">;</span>
+    <span class="n">sql_cursor</span> <span class="o">=</span> <span class="n">db_prepare_sql_cursor</span><span class="p">(</span><span class="n">db_conn</span><span class="p">,</span> <span class="n">statement</span><span class="p">,</span> <span class="n">DB_CURSOR_ENCODING_UTF8</span><span class="p">);</span>
+
+    <span class="n">db_result_t</span> <span class="n">result</span><span class="p">;</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">NULL</span> <span class="o">==</span> <span class="n">sql_cursor</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">else</span> <span class="p">{</span>
+        <span class="cm">/* Execute without parameters */</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">db_execute</span><span class="p">(</span><span class="n">sql_cursor</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+
+        <span class="cm">/* Release memory used to execute the SQL statement */</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAIL</span> <span class="o">==</span> <span class="n">db_close_cursor</span><span class="p">(</span><span class="n">sql_cursor</span><span class="p">))</span> <span class="p">{</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">DB_FAIL</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAIL</span> <span class="o">==</span> <span class="n">result</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;SQL statement failed: %s</span><span class="se">\n</span><span class="s">%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">get_db_error</span><span class="p">()).</span><span class="n">description</span><span class="p">,</span>
+            <span class="n">statement</span><span class="p">);</span>
+        <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">db_close_storage</span><span class="p">(</span><span class="n">EXAMPLE_DATABASE</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">&quot;Created %d tables</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">schema_statements</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>The interface for the <code class="docutils literal notranslate"><span class="pre">drill_sensors</span></code> real-time stream is defined in:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 3.1 </span><span class="caption-text">industrial_drills-drill_sensors.h</span><a class="headerlink" href="#id1" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef INDUSTRIAL_DRILLS_DRILL_SENSORS_H</span>
+<span class="cp">#define INDUSTRIAL_DRILLS_DRILL_SENSORS_H</span>
+
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+
+<span class="cm">/* Fields of the `drill_sensors` real-time stream */</span>
+<span class="k">enum</span> <span class="p">{</span>
+    <span class="n">kSpindleId</span><span class="p">,</span>     <span class="c1">// uint32</span>
+    <span class="n">kStartTime</span><span class="p">,</span>     <span class="c1">// timestamp</span>
+    <span class="n">kEndTime</span><span class="p">,</span>       <span class="c1">// timestamp</span>
+    <span class="n">kTemperatureC</span><span class="p">,</span>  <span class="c1">// float32</span>
+    <span class="n">kPressure_kPa</span>   <span class="c1">// float32</span>
+<span class="p">};</span>
+
+<span class="k">struct</span> <span class="nc">drill_sensors_t</span>
+<span class="p">{</span>
+    <span class="n">db_stream_graph_t</span> <span class="n">graph</span><span class="p">;</span>
+    <span class="n">db_stream_node_t</span> <span class="n">input_node</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span> <span class="nf">init_drill_sensors</span><span class="p">(</span><span class="k">struct</span> <span class="nc">drill_sensors_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span> <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">);</span>
+
+<span class="kt">void</span> <span class="nf">destroy_drill_sensors</span><span class="p">(</span><span class="k">struct</span> <span class="nc">drill_sensors_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">);</span>
+
+<span class="cp">#endif </span><span class="c1">// INDUSTRIAL_DRILLS_DRILL_SENSORS_H</span>
+</pre></div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">drill_sensors</span></code> real-time stream is registered to a stream processing environment by creating a stream graph input node:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Listing 3.2 </span><span class="caption-text">industrial_drills-drill_sensors.c</span><a class="headerlink" href="#id2" title="Permalink to this code">¶</a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&quot;industrial_drills-drill_sensors.h&quot;</span><span class="cp"></span>
+
+<span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp"></span>
+<span class="cp">#include</span> <span class="cpf">&lt;stdlib.h&gt;</span><span class="cp"></span>
+
+<span class="cm">/* ITTIA DB stream processing library */</span>
+<span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+<span class="cm">/* Error names and descriptions */</span>
+<span class="cp">#include</span> <span class="cpf">&quot;dbs_error_info.h&quot;</span><span class="cp"></span>
+
+<span class="kt">int</span> <span class="nf">init_drill_sensors</span><span class="p">(</span>
+    <span class="k">struct</span> <span class="nc">drill_sensors_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">,</span>
+    <span class="n">db_stream_environment_t</span> <span class="n">stream_env</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+    <span class="n">dbstatus_t</span> <span class="n">Status</span><span class="p">;</span>
+    <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_graph</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="cm">/* Create an input node for the `drill_sensors` stream */</span>
+        <span class="k">static</span> <span class="k">const</span> <span class="n">db_fielddef_t</span> <span class="n">fields</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="p">{</span> <span class="n">kSpindleId</span><span class="p">,</span>    <span class="s">&quot;spindle_id&quot;</span><span class="p">,</span>    <span class="n">DB_COLTYPE_UINT32</span><span class="p">,</span>    <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+            <span class="p">{</span> <span class="n">kStartTime</span><span class="p">,</span>    <span class="s">&quot;start_time&quot;</span><span class="p">,</span>    <span class="n">DB_COLTYPE_TIMESTAMP</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+            <span class="p">{</span> <span class="n">kEndTime</span><span class="p">,</span>      <span class="s">&quot;end_time&quot;</span><span class="p">,</span>      <span class="n">DB_COLTYPE_TIMESTAMP</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+            <span class="p">{</span> <span class="n">kTemperatureC</span><span class="p">,</span> <span class="s">&quot;temperature_C&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_FLOAT32</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+            <span class="p">{</span> <span class="n">kPressure_kPa</span><span class="p">,</span> <span class="s">&quot;pressure_kPa&quot;</span><span class="p">,</span>  <span class="n">DB_COLTYPE_FLOAT32</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">}</span>
+        <span class="p">};</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_create_row_input</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">input_node</span><span class="p">,</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">fields</span><span class="p">),</span> <span class="n">kEndTime</span><span class="p">,</span> <span class="n">kSpindleId</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="cm">/* Register output to create a real-time view */</span>
+        <span class="n">db_stream_node_t</span> <span class="n">registration_node</span><span class="p">;</span>
+        <span class="n">Status</span> <span class="o">=</span> <span class="n">db_stream_register_output</span><span class="p">(</span><span class="o">&amp;</span><span class="n">registration_node</span><span class="p">,</span> <span class="n">state</span><span class="o">-&gt;</span><span class="n">input_node</span><span class="p">,</span> <span class="n">stream_env</span><span class="p">,</span> <span class="s">&quot;drill_sensors&quot;</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="cm">/*----------------------------------------------------------------*/</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">DB_FAILED</span><span class="p">(</span><span class="n">Status</span><span class="p">))</span> <span class="p">{</span>
+        <span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span>
+            <span class="s">&quot;Cannot create `drill_sensors` real-time stream: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+            <span class="n">dbs_get_error_info</span><span class="p">(</span><span class="n">Status</span><span class="p">).</span><span class="n">description</span><span class="p">);</span>
+        <span class="n">destroy_drill_sensors</span><span class="p">(</span><span class="n">state</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">printf</span><span class="p">(</span><span class="s">&quot;Created `drill_sensors` real-time stream</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span> <span class="nf">destroy_drill_sensors</span><span class="p">(</span><span class="k">struct</span> <span class="nc">drill_sensors_t</span> <span class="o">*</span> <span class="n">state</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">db_stream_free_graph</span><span class="p">(</span><span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">);</span>
+    <span class="n">state</span><span class="o">-&gt;</span><span class="n">graph</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../application-development/index.html">3.1. Application Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">3.2. Indistrial Drill Use Case</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="introduction.html">3.2.1. Introduction</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">3.2.2. Industrial Drill Schema</a></li>
+<li class="toctree-l3"><a class="reference internal" href="real-time-materialized-views.html">3.2.3. Real-Time Materialized Views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="process-sensor-data.html">3.2.4. Process Sensor Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="htap-queries.html">3.2.5. HTAP Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../mvcc/index.html">3.3. Shared Access</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="introduction.html" title="3.2.1. Introduction"
+              >previous</a> |
+            <a href="real-time-materialized-views.html" title="3.2.3. Real-Time Materialized Views"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

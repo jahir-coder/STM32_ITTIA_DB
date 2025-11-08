@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8. Error Codes &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="_static/ittia.css" />
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="7.2. Database Storage Encryption" href="security/database-encryption.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="index.html">
+            <img class="logo" src="_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="security/database-encryption.html" title="7.2. Database Storage Encryption"
+             accesskey="P">previous</a>
+           |
+          <a href="contents.html">Contents</a>
+           |
+          <a href="../c-api-reference/index.html">C API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="error-codes">
+<span id="id1"></span><h1><span class="section-number">8. </span>Error Codes<a class="headerlink" href="#error-codes" title="Permalink to this headline">¶</a></h1>
+<p>This section lists all the Error Codes that can be reported when
+calling the APIs of <strong>ITTIA DB IoT</strong>™. The following tables classify the Error
+Codes into different error categories. These categories include: DB Connection, Operating System, API Arguments,
+Socket Connections,…etc. For each Error Code, the Error Name is provided along with a Description.</p>
+<table class="colwidths-given docutils align-default" id="id2">
+<caption><span class="caption-number">Table 8.1: </span><span class="caption-text">Operation Errors</span><a class="headerlink" href="#id2" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_INCOMPLETE</span></code></p></td>
+<td><p>+113</p></td>
+<td><p>Operation did not finish completely</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id3">
+<caption><span class="caption-number">Table 8.2: </span><span class="caption-text">Failure Codes</span><a class="headerlink" href="#id3" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_NOERROR</span></code></p></td>
+<td><p>0</p></td>
+<td><p>No error occurred</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_FAILURE</span></code></p></td>
+<td><p>-1</p></td>
+<td><p>Operation failed</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id4">
+<caption><span class="caption-number">Table 8.3: </span><span class="caption-text">Operating System/File System Errors</span><a class="headerlink" href="#id4" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBADF</span></code></p></td>
+<td><p>-2</p></td>
+<td><p>Invalid file handle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EEXIST</span></code></p></td>
+<td><p>-3</p></td>
+<td><p>File already exists</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOENT</span></code></p></td>
+<td><p>-4</p></td>
+<td><p>File doesn’t exist</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOSPACE</span></code></p></td>
+<td><p>-5</p></td>
+<td><p>No space available</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EIO</span></code></p></td>
+<td><p>-6</p></td>
+<td><p>I/O error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EACCESS</span></code></p></td>
+<td><p>-7</p></td>
+<td><p>File cannot be opened due to invalid access mode or insufficient file system privileges</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EEXTEND</span></code></p></td>
+<td><p>-8</p></td>
+<td><p>File operation is out of file size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDEADLOCK</span></code></p></td>
+<td><p>-9</p></td>
+<td><p>Unable to lock - deadlock condition detected</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ELOCKED</span></code></p></td>
+<td><p>-10</p></td>
+<td><p>Unable to acquire lock</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id5">
+<caption><span class="caption-number">Table 8.4: </span><span class="caption-text">API Argument Errors</span><a class="headerlink" href="#id5" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVAL</span></code></p></td>
+<td><p>-11</p></td>
+<td><p>Invalid argument</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ERANGE</span></code></p></td>
+<td><p>-12</p></td>
+<td><p>Argument is out of range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESTATE</span></code></p></td>
+<td><p>-13</p></td>
+<td><p>Object state is not compatible with the method called or arguments</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTIMPL</span></code></p></td>
+<td><p>-14</p></td>
+<td><p>The requested functionality is not implemented in the current library package</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOMEM</span></code></p></td>
+<td><p>-15</p></td>
+<td><p>[HY001] No memory available for allocation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EOSERROR</span></code></p></td>
+<td><p>-16</p></td>
+<td><p>General operating system error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTAPPLICABLE</span></code></p></td>
+<td><p>-17</p></td>
+<td><p>Not applicable</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTHREAD</span></code></p></td>
+<td><p>-18</p></td>
+<td><p>No such thread</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINTERNAL</span></code></p></td>
+<td><p>-19</p></td>
+<td><p>Internal error detected</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVPATH</span></code></p></td>
+<td><p>-20</p></td>
+<td><p>Invalid path encoding</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVFS</span></code></p></td>
+<td><p>-21</p></td>
+<td><p>Invalid file system requested</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDBGFAILURE</span></code></p></td>
+<td><p>-22</p></td>
+<td><p>Simulated failure for debugging</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENLSSPACE</span></code></p></td>
+<td><p>-23</p></td>
+<td><p>Not enough space for NLS conversion</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVCHAR</span></code></p></td>
+<td><p>-24</p></td>
+<td><p>Invalid character for NLS conversion</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVENC</span></code></p></td>
+<td><p>-25</p></td>
+<td><p>Invalid encoding for NLS conversion</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOSYS</span></code></p></td>
+<td><p>-26</p></td>
+<td><p>A required function is not supported on this platform</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVLOCALE</span></code></p></td>
+<td><p>-27</p></td>
+<td><p>Invalid or unknown locale name</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id6">
+<caption><span class="caption-number">Table 8.5: </span><span class="caption-text">Socket Errors</span><a class="headerlink" href="#id6" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETSTARTUP</span></code></p></td>
+<td><p>-50</p></td>
+<td><p>Socket startup error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETOPEN</span></code></p></td>
+<td><p>-51</p></td>
+<td><p>Socket open error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKET</span></code></p></td>
+<td><p>-52</p></td>
+<td><p>General socket error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETHOSTNAME</span></code></p></td>
+<td><p>-53</p></td>
+<td><p>Host name error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETCONNECTION</span></code></p></td>
+<td><p>-54</p></td>
+<td><p>Connection error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETRECV</span></code></p></td>
+<td><p>-55</p></td>
+<td><p>Socket data receive error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETSEND</span></code></p></td>
+<td><p>-56</p></td>
+<td><p>Socket data send error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESOCKETNOTCONN</span></code></p></td>
+<td><p>-57</p></td>
+<td><p>Socket is not connected</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESSLCIPHERKEY</span></code></p></td>
+<td><p>-60</p></td>
+<td><p>Private key is not valid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESSLDHPARAMS</span></code></p></td>
+<td><p>-61</p></td>
+<td><p>Diffie-Hellmap parameteres are not valid</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESSLCERTIFICATE</span></code></p></td>
+<td><p>-62</p></td>
+<td><p>Certificate chain is not valid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESSLCALOCATION</span></code></p></td>
+<td><p>-63</p></td>
+<td><p>CA file is not valid</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id7">
+<caption><span class="caption-number">Table 8.6: </span><span class="caption-text">Database Engine Errors</span><a class="headerlink" href="#id7" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDUPLICATE</span></code></p></td>
+<td><p>-100</p></td>
+<td><p>Duplicate value not allowed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTFOUND</span></code></p></td>
+<td><p>-101</p></td>
+<td><p>Item not found</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOMOREDATA</span></code></p></td>
+<td><p>-102</p></td>
+<td><p>No more data</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EKEYOUTOFRANGE</span></code></p></td>
+<td><p>-103</p></td>
+<td><p>Key out of range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EEMPTYRANGE</span></code></p></td>
+<td><p>-104</p></td>
+<td><p>An attempt was made to set an empty range</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBTREESLOTTOOLARGE</span></code></p></td>
+<td><p>-105</p></td>
+<td><p>An attempt was made to insert into a B+tree a key and data that is too large</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENEEDREVALIDATE</span></code></p></td>
+<td><p>-106</p></td>
+<td><p>B+tree iterator needs revalidation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENORECORD</span></code></p></td>
+<td><p>-107</p></td>
+<td><p>No record found</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENAME</span></code></p></td>
+<td><p>-109</p></td>
+<td><p>Invalid name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EROWRANGE</span></code></p></td>
+<td><p>-110</p></td>
+<td><p>Too many records in a table</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESHUTDOWN</span></code></p></td>
+<td><p>-111</p></td>
+<td><p>Shutdown is in progress</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECONNLOCK</span></code></p></td>
+<td><p>-112</p></td>
+<td><p>Connection is used by another thread</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECURSORMODE</span></code></p></td>
+<td><p>-114</p></td>
+<td><p>Invald or unsupported cursor mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECIPHER</span></code></p></td>
+<td><p>-115</p></td>
+<td><p>Invalid cipher type</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECIPHERDATA</span></code></p></td>
+<td><p>-116</p></td>
+<td><p>Invalid cipher data</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id8">
+<caption><span class="caption-number">Table 8.7: </span><span class="caption-text">Table Errors</span><a class="headerlink" href="#id8" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETABLE</span></code></p></td>
+<td><p>-120</p></td>
+<td><p>General table error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETABLETYPE</span></code></p></td>
+<td><p>-121</p></td>
+<td><p>Unknown table type</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTABLE</span></code></p></td>
+<td><p>-122</p></td>
+<td><p>No such table</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOMEMSTORAGE</span></code></p></td>
+<td><p>-123</p></td>
+<td><p>Memory storage is not open, memory_storage_size is 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOCONSTRAINT</span></code></p></td>
+<td><p>-125</p></td>
+<td><p>No such constraint defined</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETABLEEXISTS</span></code></p></td>
+<td><p>-126</p></td>
+<td><p>Table already exists</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id9">
+<caption><span class="caption-number">Table 8.8: </span><span class="caption-text">Index Errors</span><a class="headerlink" href="#id9" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINDEX</span></code></p></td>
+<td><p>-130</p></td>
+<td><p>General index error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EPRIMARYDUP</span></code></p></td>
+<td><p>-131</p></td>
+<td><p>Multiple primary keys defined</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFKREFERENCE</span></code></p></td>
+<td><p>-132</p></td>
+<td><p>Referenced row not found</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFKRESTRICTED</span></code></p></td>
+<td><p>-133</p></td>
+<td><p>Operation is restricted due to references</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFKMATCHFULL</span></code></p></td>
+<td><p>-134</p></td>
+<td><p>Operation is restricted due to incomplete full row match</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFKEYDEF</span></code></p></td>
+<td><p>-135</p></td>
+<td><p>Invalid foreign key definition</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFKLIMIT</span></code></p></td>
+<td><p>-136</p></td>
+<td><p>Too many cascade operations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECLUSTERKEY</span></code></p></td>
+<td><p>-137</p></td>
+<td><p>Invalid cluster key</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id10">
+<caption><span class="caption-number">Table 8.9: </span><span class="caption-text">Field Errors</span><a class="headerlink" href="#id10" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFIELD</span></code></p></td>
+<td><p>-140</p></td>
+<td><p>General field error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDUPLICATEFIELDS</span></code></p></td>
+<td><p>-141</p></td>
+<td><p>Cannot create duplicate fields</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFIELDSIZE</span></code></p></td>
+<td><p>-142</p></td>
+<td><p>Invalid field size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBINDSIZE</span></code></p></td>
+<td><p>-143</p></td>
+<td><p>Invalid bind size</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EPARAM</span></code></p></td>
+<td><p>-144</p></td>
+<td><p>Invalid parameter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINDVALUE</span></code></p></td>
+<td><p>-145</p></td>
+<td><p>Length indicator value exceeds buffer size or is an invalid negative number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENULLFIELD</span></code></p></td>
+<td><p>-146</p></td>
+<td><p>Insert or update would violate a NOT NULL constraint, or primary key must be NOT NULL</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EFIELDTYPE</span></code></p></td>
+<td><p>-147</p></td>
+<td><p>Invalid field type</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBLOB</span></code></p></td>
+<td><p>-148</p></td>
+<td><p>Invalid blob operation</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id11">
+<caption><span class="caption-number">Table 8.10: </span><span class="caption-text">Sequence Errors</span><a class="headerlink" href="#id11" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESEQ</span></code></p></td>
+<td><p>-150</p></td>
+<td><p>General sequence error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESEQ_OVERFLOW</span></code></p></td>
+<td><p>-151</p></td>
+<td><p>Sequence overflow: no unique values remain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESEQ_NOCURVAL</span></code></p></td>
+<td><p>-152</p></td>
+<td><p>Sequence does not yet have a current value, get the next value first</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id12">
+<caption><span class="caption-number">Table 8.11: </span><span class="caption-text">Row Errors</span><a class="headerlink" href="#id12" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVALROWTYPE</span></code></p></td>
+<td><p>-160</p></td>
+<td><p>Invalid row type</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVALKEYTYPE</span></code></p></td>
+<td><p>-161</p></td>
+<td><p>Invalid key type</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EKEYTOOSHORT</span></code></p></td>
+<td><p>-162</p></td>
+<td><p>Key is too short</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ERECORDSIZE</span></code></p></td>
+<td><p>-163</p></td>
+<td><p>Record size is too large for chosen page size</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id13">
+<caption><span class="caption-number">Table 8.12: </span><span class="caption-text">Data Casting Errors</span><a class="headerlink" href="#id13" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBOOKMARK</span></code></p></td>
+<td><p>-167</p></td>
+<td><p>Bookmark is not valid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVALIDINTERVAL</span></code></p></td>
+<td><p>-168</p></td>
+<td><p>Invalid INTERVAL type literal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECURSOR</span></code></p></td>
+<td><p>-169</p></td>
+<td><p>Invalid cursor for the given operation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDATA</span></code></p></td>
+<td><p>-170</p></td>
+<td><p>Invalid field data value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECONVERT</span></code></p></td>
+<td><p>-171</p></td>
+<td><p>Incompatible types: conversion is not possible</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id14">
+<caption><span class="caption-number">Table 8.13: </span><span class="caption-text">Buffer Manager Errors</span><a class="headerlink" href="#id14" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOBUFFER</span></code></p></td>
+<td><p>-172</p></td>
+<td><p>No available buffers</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id15">
+<caption><span class="caption-number">Table 8.14: </span><span class="caption-text">Data Type Errors</span><a class="headerlink" href="#id15" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVTYPE</span></code></p></td>
+<td><p>-173</p></td>
+<td><p>Invalid column/var type</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id16">
+<caption><span class="caption-number">Table 8.15: </span><span class="caption-text">Kernel Errors</span><a class="headerlink" href="#id16" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESTORAGE</span></code></p></td>
+<td><p>-174</p></td>
+<td><p>Storage not recognized as a valid database</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ECRC</span></code></p></td>
+<td><p>-175</p></td>
+<td><p>CRC verification failed: database integrity has been compromised</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ERECOVERY</span></code></p></td>
+<td><p>-176</p></td>
+<td><p>Storage needs crash recovery</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EUNDOSPACE</span></code></p></td>
+<td><p>-177</p></td>
+<td><p>Overflow in undo log space, unable to write entries required for rollback</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EJOURNALTYPE</span></code></p></td>
+<td><p>-178</p></td>
+<td><p>Invalid journal type</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EJOURNAL</span></code></p></td>
+<td><p>-179</p></td>
+<td><p>Invalid journal or missing log file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EJOURNALCRC</span></code></p></td>
+<td><p>-180</p></td>
+<td><p>Journal CRC validation failed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EPREPARED</span></code></p></td>
+<td><p>-181</p></td>
+<td><p>Prepared transactions support is required to complete operation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOJOURNALREC</span></code></p></td>
+<td><p>-182</p></td>
+<td><p>Requested journal record not found</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVPAGE</span></code></p></td>
+<td><p>-183</p></td>
+<td><p>Invalid page number</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EREADONLY</span></code></p></td>
+<td><p>-184</p></td>
+<td><p>Storage is in the read only mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOPAGESPACE</span></code></p></td>
+<td><p>-185</p></td>
+<td><p>Storage run out of disk space</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EPASSWORD</span></code></p></td>
+<td><p>-186</p></td>
+<td><p>Access password is not valid or access is denied</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EJOURNALWRITE</span></code></p></td>
+<td><p>-187</p></td>
+<td><p>Unable to write journal file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINCOMPATIBLE</span></code></p></td>
+<td><p>-188</p></td>
+<td><p>Incompatible storage format</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id17">
+<caption><span class="caption-number">Table 8.16: </span><span class="caption-text">Database Transaction Errors</span><a class="headerlink" href="#id17" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOTX</span></code></p></td>
+<td><p>-190</p></td>
+<td><p>No transaction is active</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETXSTATE</span></code></p></td>
+<td><p>-191</p></td>
+<td><p>The operation cannot be performed in the current transaction state</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETXACTIVE</span></code></p></td>
+<td><p>-192</p></td>
+<td><p>Transaction is already running</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ESAVEPOINTEXIST</span></code></p></td>
+<td><p>-193</p></td>
+<td><p>Savepoint already exists</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOSAVEPOINT</span></code></p></td>
+<td><p>-194</p></td>
+<td><p>Specified savepoint does not exist</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ETXKIND</span></code></p></td>
+<td><p>-195</p></td>
+<td><p>Operation cannot be performed for such transaction type (for example, local commit cannot be done on prepared transaction)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EDTMXID</span></code></p></td>
+<td><p>-196</p></td>
+<td><p>Invalid DTM xid provided</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EBADTX</span></code></p></td>
+<td><p>-197</p></td>
+<td><p>Transaction cannot continue and must abort</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id18">
+<caption><span class="caption-number">Table 8.17: </span><span class="caption-text">Shared Access Errors</span><a class="headerlink" href="#id18" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOLOCK</span></code></p></td>
+<td><p>-200</p></td>
+<td><p>There are no available lock cells</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EMAXLOCKERS</span></code></p></td>
+<td><p>-201</p></td>
+<td><p>There are too many lockers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVLOCK</span></code></p></td>
+<td><p>-202</p></td>
+<td><p>Unlock request for a lock that has not been obtained</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EWAITINTR</span></code></p></td>
+<td><p>-203</p></td>
+<td><p>Lock waiting interrupted</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_ENOLOCKOBJ</span></code></p></td>
+<td><p>-204</p></td>
+<td><p>There are no available lock object cells</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id19">
+<caption><span class="caption-number">Table 8.18: </span><span class="caption-text">Numerical Errors</span><a class="headerlink" href="#id19" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EINVALIDNUMBER</span></code></p></td>
+<td><p>-408</p></td>
+<td><p>Invalid number</p></td>
+</tr>
+</tbody>
+</table>
+<table class="colwidths-given docutils align-default" id="id20">
+<caption><span class="caption-number">Table 8.19: </span><span class="caption-text">Other Errors</span><a class="headerlink" href="#id20" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 10%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EUSER</span></code></p></td>
+<td><p>-210</p></td>
+<td><p>User generated error</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EAPIVER</span></code></p></td>
+<td><p>-220</p></td>
+<td><p>API not initialized or feature not available in this version of the API</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DB_EEVALUATION</span></code></p></td>
+<td><p>-250</p></td>
+<td><p>Operation not permitted in evaluation version</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">5. APIs &amp; Drivers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="security/index.html">7. Security</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="security/database-encryption.html" title="7.2. Database Storage Encryption"
+              >previous</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2023, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

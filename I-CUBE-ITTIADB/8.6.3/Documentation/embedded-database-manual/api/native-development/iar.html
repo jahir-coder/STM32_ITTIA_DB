@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.2.3. IAR Embedded Workbench &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5.3. ITTIA DB IoT C API" href="../iot/index.html" />
+    <link rel="prev" title="5.2.2. GNU gcc" href="gnu.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../index.html">
+            <img class="logo" src="../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="gnu.html" title="5.2.2. GNU gcc"
+             accesskey="P">previous</a>
+           |
+          <a href="../iot/index.html" title="5.3. ITTIA DB IoT C API"
+             accesskey="N">next</a>
+           |
+          <a href="../../contents.html">Contents</a>
+           |
+          <a href="../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="iar-embedded-workbench">
+<h1><span class="section-number">5.2.3. </span>IAR Embedded Workbench<a class="headerlink" href="#iar-embedded-workbench" title="Permalink to this headline">¶</a></h1>
+<p>The following steps show how to add ITTIA DB IoT to an <em>IAR Embedded
+Workbench</em> project.</p>
+<ol class="arabic">
+<li><p>Select <em>Create New Project…</em> from the <em>Project</em> menu.</p></li>
+<li><p>Choose the C++ main project template and press <em>OK</em> to save the project.</p></li>
+<li><p>Select <em>Options…</em> from the <em>Project</em> menu.</p></li>
+<li><p>In the <em>C/C++ Compiler</em> category select the <em>Preprocessor</em> tab.</p>
+<ol class="arabic simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">$DBDIR\include</span></code> to the <em>Additional include directories</em>.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">OS_OTHER</span></code> to the <em>Defined symbols</em>.</p></li>
+</ol>
+</li>
+<li><p>In the <em>Linker</em> category select the <em>Config</em> tab.</p>
+<p>Check the <em>Override default</em> box for the <em>Linker configuration file</em> and
+set it to <code class="docutils literal notranslate"><span class="pre">$DBDIR\example\generic.icf</span></code>. This file has been configured
+with a heap of sufficient size for the default file storage configuration.</p>
+</li>
+<li><p>In the <em>General Options</em> category select the <em>Library Configuration</em> tab.</p>
+<p>Set the <em>Library</em> to <em>Full</em> when using the <em>generic stdio.h file interface</em>.</p>
+</li>
+<li><p>Press <em>OK</em> to save the options.</p></li>
+<li><p>Apply the same settings to the project’s <em>Debug</em> configuration.</p></li>
+<li><p>Select <em>Add Files…</em> from the <em>Project</em> menu. Set the <em>File name filter</em>
+to <em>Library/Object Files</em> and choose <code class="docutils literal notranslate"><span class="pre">$DBDIR\lib\dbcppapi.a</span></code>,
+<code class="docutils literal notranslate"><span class="pre">$DBDIR\lib\ittiaiot.a</span></code>, and <code class="docutils literal notranslate"><span class="pre">$DBDIR\lib\oslib.a</span></code>.</p></li>
+</ol>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">5.2. Building C and C++ API Programs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="microsoft-visual-studio.html">5.2.1. Microsoft Visual Studio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gnu.html">5.2.2. GNU gcc</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.2.3. IAR Embedded Workbench</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../iot/index.html">5.3. ITTIA DB IoT C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c/index.html">5.4. ITTIA DB SQL C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cpp/index.html">5.5. ITTIA DB SQL C++ API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="gnu.html" title="5.2.2. GNU gcc"
+              >previous</a> |
+            <a href="../iot/index.html" title="5.3. ITTIA DB IoT C API"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

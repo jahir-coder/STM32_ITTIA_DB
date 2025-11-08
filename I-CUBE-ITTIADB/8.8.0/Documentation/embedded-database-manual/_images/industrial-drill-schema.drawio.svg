@@ -1,0 +1,500 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="797px" height="426px" viewBox="-0.5 -0.5 797 426" content="&lt;mxfile&gt;&lt;diagram id=&quot;5tmmh2PgiCfp0UTEjCZ2&quot; name=&quot;Page-1&quot;&gt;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&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <defs>
+        <clipPath id="mx-clip-576-45-30-30-0">
+            <rect x="576" y="45" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-45-144-30-0">
+            <rect x="612" y="45" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-576-75-30-30-0">
+            <rect x="576" y="75" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-75-144-30-0">
+            <rect x="612" y="75" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-576-105-30-30-0">
+            <rect x="576" y="105" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-105-144-30-0">
+            <rect x="612" y="105" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-135-144-30-0">
+            <rect x="612" y="135" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-326-45-60-30-0">
+            <rect x="326" y="45" width="60" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-392-45-114-30-0">
+            <rect x="392" y="45" width="114" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-326-75-60-30-0">
+            <rect x="326" y="75" width="60" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-392-75-114-30-0">
+            <rect x="392" y="75" width="114" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-392-105-114-30-0">
+            <rect x="392" y="105" width="114" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-392-135-114-30-0">
+            <rect x="392" y="135" width="114" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-326-265-30-30-0">
+            <rect x="326" y="265" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-362-265-144-30-0">
+            <rect x="362" y="265" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-362-295-144-30-0">
+            <rect x="362" y="295" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-362-325-144-30-0">
+            <rect x="362" y="325" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-362-355-144-30-0">
+            <rect x="362" y="355" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-205-184-30-0">
+            <rect x="612" y="205" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-235-184-30-0">
+            <rect x="612" y="235" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-265-184-30-0">
+            <rect x="612" y="265" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-335-184-30-0">
+            <rect x="612" y="335" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-365-184-30-0">
+            <rect x="612" y="365" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-612-395-184-30-0">
+            <rect x="612" y="395" width="184" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-0-30-30-30-0">
+            <rect x="0" y="30" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-36-30-104-30-0">
+            <rect x="36" y="30" width="104" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-36-60-104-30-0">
+            <rect x="36" y="60" width="104" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-36-90-104-30-0">
+            <rect x="36" y="90" width="104" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-36-120-104-30-0">
+            <rect x="36" y="120" width="104" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-36-150-104-30-0">
+            <rect x="36" y="150" width="104" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-86-265-30-30-0">
+            <rect x="86" y="265" width="30" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-122-265-144-30-0">
+            <rect x="122" y="265" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-122-295-144-30-0">
+            <rect x="122" y="295" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-122-325-144-30-0">
+            <rect x="122" y="325" width="144" height="30"/>
+        </clipPath>
+        <clipPath id="mx-clip-122-355-144-30-0">
+            <rect x="122" y="355" width="144" height="30"/>
+        </clipPath>
+    </defs>
+    <g>
+        <path d="M 576 45 L 576 15 L 756 15 L 756 45" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="all"/>
+        <path d="M 576 45 L 576 165 L 756 165 L 756 45" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 45 L 756 45" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 45 L 606 75 L 606 105 L 606 135 L 606 165" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="613.5" y="34.5">
+                event_sources
+            </text>
+        </g>
+        <path d="M 576 45 M 756 45 M 756 75 L 576 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 45 M 606 45 M 606 75 M 576 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-576-45-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="590.5" y="64.5">
+                PK
+            </text>
+        </g>
+        <path d="M 606 45 M 756 45 M 756 75 M 606 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-612-45-144-30-0)" font-size="12px">
+            <text x="613.5" y="64.5">
+                source_id
+            </text>
+        </g>
+        <path d="M 576 75 M 756 75 M 756 105 M 576 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 75 M 606 75 M 606 105 M 576 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-576-75-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="590.5" y="94.5">
+                IX1
+            </text>
+        </g>
+        <path d="M 606 75 M 756 75 M 756 105 M 606 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-612-75-144-30-0)" font-size="12px">
+            <text x="613.5" y="94.5">
+                hostname
+            </text>
+        </g>
+        <path d="M 576 105 M 756 105 M 756 135 M 576 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 105 M 606 105 M 606 135 M 576 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-576-105-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="590.5" y="124.5">
+                IX1
+            </text>
+        </g>
+        <path d="M 606 105 M 756 105 M 756 135 M 606 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-612-105-144-30-0)" font-size="12px">
+            <text x="613.5" y="124.5">
+                service
+            </text>
+        </g>
+        <path d="M 576 135 M 756 135 M 756 165 M 576 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 135 M 606 135 M 606 165 M 576 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 135 M 756 135 M 756 165 M 606 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-612-135-144-30-0)" font-size="12px">
+            <text x="613.5" y="154.5">
+                facility
+            </text>
+        </g>
+        <path d="M 326 45 L 326 15 L 506 15 L 506 45" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 45 L 326 165 L 506 165 L 506 45" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 45 L 506 45" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 386 45 L 386 75 L 386 105 L 386 135 L 386 165" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="363.5" y="34.5">
+                event_log
+            </text>
+        </g>
+        <path d="M 326 45 M 506 45 M 506 75 M 326 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 45 M 386 45 M 386 75 M 326 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-326-45-60-30-0)" text-anchor="middle" font-size="12px">
+            <text x="355.5" y="64.5">
+                PK,FK1
+            </text>
+        </g>
+        <path d="M 386 45 M 506 45 M 506 75 M 386 75" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-392-45-114-30-0)" font-size="12px">
+            <text x="393.5" y="64.5">
+                source_id
+            </text>
+        </g>
+        <path d="M 326 75 M 506 75 M 506 105 L 326 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 75 M 386 75 M 386 105 M 326 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-326-75-60-30-0)" text-anchor="middle" font-size="12px">
+            <text x="355.5" y="94.5">
+                PK
+            </text>
+        </g>
+        <path d="M 386 75 M 506 75 M 506 105 M 386 105" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-392-75-114-30-0)" font-size="12px">
+            <text x="393.5" y="94.5">
+                event_time
+            </text>
+        </g>
+        <path d="M 326 105 M 506 105 M 506 135 M 326 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 105 M 386 105 M 386 135 M 326 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 386 105 M 506 105 M 506 135 M 386 135" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-392-105-114-30-0)" font-size="12px">
+            <text x="393.5" y="124.5">
+                severity
+            </text>
+        </g>
+        <path d="M 326 135 M 506 135 M 506 165 M 326 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 135 M 386 135 M 386 165 M 326 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 386 135 M 506 135 M 506 165 M 386 165" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-392-135-114-30-0)" font-size="12px">
+            <text x="393.5" y="154.5">
+                message
+            </text>
+        </g>
+        <path d="M 576 90 L 556 90 Q 546 90 541 90 L 538.5 90 Q 536 90 526 90 L 506 90" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 572 94 L 572 86 M 568 94 L 568 86" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <ellipse cx="518" cy="90" rx="3" ry="3" fill="#ffffff" stroke="rgb(0, 0, 0)" pointer-events="none"/>
+        <path d="M 506 94 L 514 90 L 506 86" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 265 L 326 235 L 506 235 L 506 265" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 265 L 326 385 L 506 385 L 506 265" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 265 L 506 265" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 356 265 L 356 295 L 356 325 L 356 355 L 356 385" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="363.5" y="254.5">
+                drill_samples
+            </text>
+        </g>
+        <path d="M 326 265 M 506 265 M 506 295 L 326 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 265 M 356 265 M 356 295 M 326 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-326-265-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="340.5" y="284.5">
+                PK
+            </text>
+        </g>
+        <path d="M 356 265 M 506 265 M 506 295 M 356 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-362-265-144-30-0)" font-size="12px">
+            <text x="363.5" y="284.5">
+                spindle_id
+            </text>
+        </g>
+        <path d="M 326 295 M 506 295 M 506 325 M 326 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 295 M 356 295 M 356 325 M 326 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 356 295 M 506 295 M 506 325 M 356 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-362-295-144-30-0)" font-size="12px">
+            <text x="363.5" y="314.5">
+                sample_time
+            </text>
+        </g>
+        <path d="M 326 325 M 506 325 M 506 355 M 326 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 325 M 356 325 M 356 355 M 326 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 356 325 M 506 325 M 506 355 M 356 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-362-325-144-30-0)" font-size="12px">
+            <text x="363.5" y="344.5">
+                temperature_C
+            </text>
+        </g>
+        <path d="M 326 355 M 506 355 M 506 385 M 326 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 326 355 M 356 355 M 356 385 M 326 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 356 355 M 506 355 M 506 385 M 356 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-362-355-144-30-0)" font-size="12px">
+            <text x="363.5" y="374.5">
+                pressure_kPa
+            </text>
+        </g>
+        <path d="M 576 205 L 576 175 L 796 175 L 796 205" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 205 L 576 295 L 796 295 L 796 205" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 205 L 796 205" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 205 L 606 235 L 606 265 L 606 295" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="613.5" y="194.5">
+                drill_samples.temperature_C
+            </text>
+        </g>
+        <path d="M 576 205 M 606 205 M 606 235 M 576 235" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 205 M 796 205 M 796 235 M 606 235" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-612-205-184-30-0)" font-size="12px">
+            <text x="613.5" y="224.5">
+                spindle_id
+            </text>
+        </g>
+        <path d="M 576 235 M 796 235 M 796 265 L 576 265" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 235 M 606 235 M 606 265 M 576 265" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 235 M 796 235 M 796 265 M 606 265" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-612-235-184-30-0)" font-size="12px">
+            <text x="613.5" y="254.5">
+                Timestamp
+            </text>
+        </g>
+        <path d="M 576 265 M 796 265 M 796 295 M 576 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 265 M 606 265 M 606 295 M 576 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 265 M 796 265 M 796 295 M 606 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-612-265-184-30-0)" font-size="12px">
+            <text x="613.5" y="284.5">
+                Value
+            </text>
+        </g>
+        <path d="M 576 335 L 576 305 L 796 305 L 796 335" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 335 L 576 425 L 796 425 L 796 335" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 335 L 796 335" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 335 L 606 365 L 606 395 L 606 425" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="613.5" y="324.5">
+                drill_samples.pressure_kPa
+            </text>
+        </g>
+        <path d="M 576 335 M 606 335 M 606 365 M 576 365" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-612-335-184-30-0)" font-size="12px">
+            <text x="613.5" y="354.5">
+                spindle_id
+            </text>
+        </g>
+        <path d="M 576 365 M 796 365 M 796 395 L 576 395" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 365 M 606 365 M 606 395 M 576 395" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 365 M 796 365 M 796 395 M 606 395" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-612-365-184-30-0)" font-size="12px">
+            <text x="613.5" y="384.5">
+                Timestamp
+            </text>
+        </g>
+        <path d="M 576 395 M 796 395 M 796 425 M 576 425" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 576 395 M 606 395 M 606 425 M 576 425" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 606 395 M 796 395 M 796 425 M 606 425" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-612-395-184-30-0)" font-size="12px">
+            <text x="613.5" y="414.5">
+                Value
+            </text>
+        </g>
+        <path d="M 506 310 L 526 310 Q 536 310 537.32 300.09 L 544.68 244.91 Q 546 235 556 235 L 576 235" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 510 306 L 510 314 M 514 306 L 514 314" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <ellipse cx="564" cy="235" rx="3" ry="3" fill="#ffffff" stroke="rgb(0, 0, 0)" pointer-events="none"/>
+        <path d="M 576 231 L 568 235 L 576 239" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 506 310 L 526 310 Q 536 310 537.79 319.84 L 544.21 355.16 Q 546 365 556 365 L 576 365" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 510 306 L 510 314 M 514 306 L 514 314" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <ellipse cx="564" cy="365" rx="3" ry="3" fill="#ffffff" stroke="rgb(0, 0, 0)" pointer-events="none"/>
+        <path d="M 576 361 L 568 365 L 576 369" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 140 155 L 166 155 L 169.63 155" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 174.88 155 L 167.88 158.5 L 169.63 155 L 167.88 151.5 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 140 90 L 160 90 L 156 90 L 169.63 90" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 174.88 90 L 167.88 93.5 L 169.63 90 L 167.88 86.5 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 30 L 0 0 L 140 0 L 140 30" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 30 L 0 180 L 140 180 L 140 30" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 30 L 140 30" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 30 30 L 30 60 L 30 90 L 30 120 L 30 150 L 30 180" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="37.5" y="19.5">
+                drill_sensors
+            </text>
+        </g>
+        <path d="M 0 30 M 140 30 M 140 60 L 0 60" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 30 M 30 30 M 30 60 M 0 60" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-0-30-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="14.5" y="49.5">
+                PK
+            </text>
+        </g>
+        <path d="M 30 30 M 140 30 M 140 60 M 30 60" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-36-30-104-30-0)" font-size="12px">
+            <text x="37.5" y="49.5">
+                spindle_id
+            </text>
+        </g>
+        <path d="M 0 60 M 140 60 M 140 90 M 0 90" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 60 M 30 60 M 30 90 M 0 90" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 30 60 M 140 60 M 140 90 M 30 90" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-36-60-104-30-0)" font-size="12px">
+            <text x="37.5" y="79.5">
+                start_time
+            </text>
+        </g>
+        <path d="M 0 90 M 140 90 M 140 120 M 0 120" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 90 M 30 90 M 30 120 M 0 120" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 30 90 M 140 90 M 140 120 M 30 120" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-36-90-104-30-0)" font-size="12px">
+            <text x="37.5" y="109.5">
+                end_time
+            </text>
+        </g>
+        <path d="M 0 120 M 140 120 M 140 150 M 0 150" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 120 M 30 120 M 30 150 M 0 150" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 30 120 M 140 120 M 140 150 M 30 150" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-36-120-104-30-0)" font-size="12px">
+            <text x="37.5" y="139.5">
+                temperature_C
+            </text>
+        </g>
+        <path d="M 0 150 M 140 150 M 140 180 M 0 180" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 0 150 M 30 150 M 30 180 M 0 180" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 30 150 M 140 150 M 140 180 M 30 180" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-36-150-104-30-0)" font-size="12px">
+            <text x="37.5" y="169.5">
+                pressure_kPa
+            </text>
+        </g>
+        <path d="M 263.58 175 L 326.56 230.78" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 330.49 234.26 L 322.92 232.24 L 326.56 230.78 L 327.57 227 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 306 90 L 326 90 L 306 90 L 319.63 90" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 324.88 90 L 317.88 93.5 L 319.63 90 L 317.88 86.5 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <rect x="176" y="70" width="130" height="40" rx="6" ry="6" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="none"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 92px; height: 1px; padding-top: 90px; margin-left: 214px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: left;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: none; white-space: normal; overflow-wrap: normal;">
+                                overheat_filter
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="214" y="94" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px">
+                    overheat_filter
+                </text>
+            </switch>
+        </g>
+        <image x="581.5" y="18.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ0OCAzMkM0ODMuMyAzMiA1MTIgNjAuNjUgNTEyIDk2VjQxNkM1MTIgNDUxLjMgNDgzLjMgNDgwIDQ0OCA0ODBINjRDMjguNjUgNDgwIDAgNDUxLjMgMCA0MTZWOTZDMCA2MC42NSAyOC42NSAzMiA2NCAzMkg0NDh6TTIyNCAyNTZWMTYwSDY0VjI1NkgyMjR6TTY0IDMyMFY0MTZIMjI0VjMyMEg2NHpNMjg4IDQxNkg0NDhWMzIwSDI4OFY0MTZ6TTQ0OCAyNTZWMTYwSDI4OFYyNTZINDQ4eiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <image x="330.5" y="18.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ0OCAzMkM0ODMuMyAzMiA1MTIgNjAuNjUgNTEyIDk2VjQxNkM1MTIgNDUxLjMgNDgzLjMgNDgwIDQ0OCA0ODBINjRDMjguNjUgNDgwIDAgNDUxLjMgMCA0MTZWOTZDMCA2MC42NSAyOC42NSAzMiA2NCAzMkg0NDh6TTIyNCAyNTZWMTYwSDY0VjI1NkgyMjR6TTY0IDMyMFY0MTZIMjI0VjMyMEg2NHpNMjg4IDQxNkg0NDhWMzIwSDI4OFY0MTZ6TTQ0OCAyNTZWMTYwSDI4OFYyNTZINDQ4eiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <image x="330.5" y="238.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ0OCAzMkM0ODMuMyAzMiA1MTIgNjAuNjUgNTEyIDk2VjQxNkM1MTIgNDUxLjMgNDgzLjMgNDgwIDQ0OCA0ODBINjRDMjguNjUgNDgwIDAgNDUxLjMgMCA0MTZWOTZDMCA2MC42NSAyOC42NSAzMiA2NCAzMkg0NDh6TTIyNCAyNTZWMTYwSDY0VjI1NkgyMjR6TTY0IDMyMFY0MTZIMjI0VjMyMEg2NHpNMjg4IDQxNkg0NDhWMzIwSDI4OFY0MTZ6TTQ0OCAyNTZWMTYwSDI4OFYyNTZINDQ4eiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <image x="182.64" y="75.5" width="28" height="28" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ3NiA0ODBoLTE1MmMtMTkuODggMC0zNi0xNi4xMi0zNi0zNnYtMzQ4SDE5MnYxNTZjMCAxOS44OC0xNi4xMiAzNi0zNiAzNkgzMS4xQzE0LjMzIDI4OCAwIDI3My43IDAgMjU2czE0LjMzLTMxLjEgMzEuMS0zMS4xSDEyOHYtMTU2YzAtMTkuODggMTYuMTItMzYgMzYtMzZoMTUyYzE5Ljg4IDAgMzYgMTYuMTIgMzYgMzZ2MzQ4aDk2di0xNTZjMC0xOS44OCAxNi4xMi0zNiAzNi0zNmgxMjRDNjI1LjcgMjI0IDY0MCAyMzguMyA2NDAgMjU2cy0xNC4zMyAzMi0zMS4xIDMySDUxMnYxNTZDNTEyIDQ2My45IDQ5NS45IDQ4MCA0NzYgNDgweiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <image x="4.5" y="0.5" width="28" height="28" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ3NiA0ODBoLTE1MmMtMTkuODggMC0zNi0xNi4xMi0zNi0zNnYtMzQ4SDE5MnYxNTZjMCAxOS44OC0xNi4xMiAzNi0zNiAzNkgzMS4xQzE0LjMzIDI4OCAwIDI3My43IDAgMjU2czE0LjMzLTMxLjEgMzEuMS0zMS4xSDEyOHYtMTU2YzAtMTkuODggMTYuMTItMzYgMzYtMzZoMTUyYzE5Ljg4IDAgMzYgMTYuMTIgMzYgMzZ2MzQ4aDk2di0xNTZjMC0xOS44OCAxNi4xMi0zNiAzNi0zNmgxMjRDNjI1LjcgMjI0IDY0MCAyMzguMyA2NDAgMjU2cy0xNC4zMyAzMi0zMS4xIDMySDUxMnYxNTZDNTEyIDQ2My45IDQ5NS45IDQ4MCA0NzYgNDgweiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <image x="581.5" y="177.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTAgOTZDMCA3OC4zMyAxNC4zMyA2NCAzMiA2NEg0MTZDNDMzLjcgNjQgNDQ4IDc4LjMzIDQ0OCA5NkM0NDggMTEzLjcgNDMzLjcgMTI4IDQxNiAxMjhIMzJDMTQuMzMgMTI4IDAgMTEzLjcgMCA5NnpNNjQgMjU2QzY0IDIzOC4zIDc4LjMzIDIyNCA5NiAyMjRINDgwQzQ5Ny43IDIyNCA1MTIgMjM4LjMgNTEyIDI1NkM1MTIgMjczLjcgNDk3LjcgMjg4IDQ4MCAyODhIOTZDNzguMzMgMjg4IDY0IDI3My43IDY0IDI1NnpNNDE2IDQ0OEgzMkMxNC4zMyA0NDggMCA0MzMuNyAwIDQxNkMwIDM5OC4zIDE0LjMzIDM4NCAzMiAzODRINDE2QzQzMy43IDM4NCA0NDggMzk4LjMgNDQ4IDQxNkM0NDggNDMzLjcgNDMzLjcgNDQ4IDQxNiA0NDh6Ii8+PC9zdmc+" pointer-events="none"/>
+        <image x="581.5" y="307.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTAgOTZDMCA3OC4zMyAxNC4zMyA2NCAzMiA2NEg0MTZDNDMzLjcgNjQgNDQ4IDc4LjMzIDQ0OCA5NkM0NDggMTEzLjcgNDMzLjcgMTI4IDQxNiAxMjhIMzJDMTQuMzMgMTI4IDAgMTEzLjcgMCA5NnpNNjQgMjU2QzY0IDIzOC4zIDc4LjMzIDIyNCA5NiAyMjRINDgwQzQ5Ny43IDIyNCA1MTIgMjM4LjMgNTEyIDI1NkM1MTIgMjczLjcgNDk3LjcgMjg4IDQ4MCAyODhIOTZDNzguMzMgMjg4IDY0IDI3My43IDY0IDI1NnpNNDE2IDQ0OEgzMkMxNC4zMyA0NDggMCA0MzMuNyAwIDQxNkMwIDM5OC4zIDE0LjMzIDM4NCAzMiAzODRINDE2QzQzMy43IDM4NCA0NDggMzk4LjMgNDQ4IDQxNkM0NDggNDMzLjcgNDMzLjcgNDQ4IDQxNiA0NDh6Ii8+PC9zdmc+" pointer-events="none"/>
+        <path d="M 86 265 L 86 235 L 266 235 L 266 265" fill="#fff2cc" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 265 L 86 385 L 266 385 L 266 265" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 265 L 266 265" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 116 265 L 116 295 L 116 325 L 116 355 L 116 385" fill="none" stroke="#d6b656" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" font-size="12px">
+            <text x="123.5" y="254.5">
+                drill_state
+            </text>
+        </g>
+        <path d="M 86 265 M 266 265 M 266 295 L 86 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 265 M 116 265 M 116 295 M 86 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" pointer-events="none" clip-path="url(#mx-clip-86-265-30-30-0)" text-anchor="middle" font-size="12px">
+            <text x="100.5" y="284.5">
+                PK
+            </text>
+        </g>
+        <path d="M 116 265 M 266 265 M 266 295 M 116 295" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" font-weight="bold" text-decoration="underline" pointer-events="none" clip-path="url(#mx-clip-122-265-144-30-0)" font-size="12px">
+            <text x="123.5" y="284.5">
+                spindle_id
+            </text>
+        </g>
+        <path d="M 86 295 M 266 295 M 266 325 M 86 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 295 M 116 295 M 116 325 M 86 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 116 295 M 266 295 M 266 325 M 116 325" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-122-295-144-30-0)" font-size="12px">
+            <text x="123.5" y="314.5">
+                sample_time
+            </text>
+        </g>
+        <path d="M 86 325 M 266 325 M 266 355 M 86 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 325 M 116 325 M 116 355 M 86 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 116 325 M 266 325 M 266 355 M 116 355" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-122-325-144-30-0)" font-size="12px">
+            <text x="123.5" y="344.5">
+                temperature_C
+            </text>
+        </g>
+        <path d="M 86 355 M 266 355 M 266 385 M 86 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 86 355 M 116 355 M 116 385 M 86 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 116 355 M 266 355 M 266 385 M 116 385" fill="none" stroke="rgb(0, 0, 0)" stroke-linecap="square" stroke-miterlimit="10" pointer-events="none"/>
+        <g fill="rgb(0, 0, 0)" font-family="Helvetica" pointer-events="none" clip-path="url(#mx-clip-122-355-144-30-0)" font-size="12px">
+            <text x="123.5" y="374.5">
+                pressure_kPa
+            </text>
+        </g>
+        <image x="90.5" y="238.5" width="24" height="24" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ0OCAzMkM0ODMuMyAzMiA1MTIgNjAuNjUgNTEyIDk2VjQxNkM1MTIgNDUxLjMgNDgzLjMgNDgwIDQ0OCA0ODBINjRDMjguNjUgNDgwIDAgNDUxLjMgMCA0MTZWOTZDMCA2MC42NSAyOC42NSAzMiA2NCAzMkg0NDh6TTIyNCAyNTZWMTYwSDY0VjI1NkgyMjR6TTY0IDMyMFY0MTZIMjI0VjMyMEg2NHpNMjg4IDQxNkg0NDhWMzIwSDI4OFY0MTZ6TTQ0OCAyNTZWMTYwSDI4OFYyNTZINDQ4eiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <rect x="176" y="135" width="130" height="40" rx="6" ry="6" fill="rgb(255, 255, 255)" stroke="rgb(0, 0, 0)" pointer-events="none"/>
+        <g transform="translate(-0.5 -0.5)">
+            <switch>
+                <foreignObject pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility" style="overflow: visible; text-align: left;">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 92px; height: 1px; padding-top: 155px; margin-left: 214px;">
+                        <div data-drawio-colors="color: rgb(0, 0, 0); " style="box-sizing: border-box; font-size: 0px; text-align: left;">
+                            <div style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: none; white-space: normal; overflow-wrap: normal;">
+                                downsample
+                            </div>
+                        </div>
+                    </div>
+                </foreignObject>
+                <text x="214" y="159" fill="rgb(0, 0, 0)" font-family="Helvetica" font-size="12px">
+                    downsample
+                </text>
+            </switch>
+        </g>
+        <image x="182.64" y="140.5" width="28" height="28" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjEuMSBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyMiBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTQ3NiA0ODBoLTE1MmMtMTkuODggMC0zNi0xNi4xMi0zNi0zNnYtMzQ4SDE5MnYxNTZjMCAxOS44OC0xNi4xMiAzNi0zNiAzNkgzMS4xQzE0LjMzIDI4OCAwIDI3My43IDAgMjU2czE0LjMzLTMxLjEgMzEuMS0zMS4xSDEyOHYtMTU2YzAtMTkuODggMTYuMTItMzYgMzYtMzZoMTUyYzE5Ljg4IDAgMzYgMTYuMTIgMzYgMzZ2MzQ4aDk2di0xNTZjMC0xOS44OCAxNi4xMi0zNiAzNi0zNmgxMjRDNjI1LjcgMjI0IDY0MCAyMzguMyA2NDAgMjU2cy0xNC4zMyAzMi0zMS4xIDMySDUxMnYxNTZDNTEyIDQ2My45IDQ5NS45IDQ4MCA0NzYgNDgweiIvPjwvc3ZnPg==" pointer-events="none"/>
+        <path d="M 232.61 175 L 209.91 229.13" fill="none" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+        <path d="M 207.88 233.97 L 207.36 226.16 L 209.91 229.13 L 213.82 228.87 Z" fill="rgb(0, 0, 0)" stroke="rgb(0, 0, 0)" stroke-miterlimit="10" pointer-events="none"/>
+    </g>
+    <switch>
+        <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+        <a transform="translate(0,-5)" xlink:href="https://www.diagrams.net/doc/faq/svg-export-text-problems" target="_blank">
+            <text text-anchor="middle" font-size="10px" x="50%" y="100%">
+                Text is not SVG - cannot display
+            </text>
+        </a>
+    </switch>
+</svg>

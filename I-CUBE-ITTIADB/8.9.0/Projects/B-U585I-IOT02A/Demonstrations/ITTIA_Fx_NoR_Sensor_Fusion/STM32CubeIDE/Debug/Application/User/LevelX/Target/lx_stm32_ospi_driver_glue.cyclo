@@ -1,0 +1,15 @@
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:58:5:lx_stm32_ospi_lowlevel_init	4
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:102:5:lx_stm32_ospi_lowlevel_deinit	2
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:128:5:lx_stm32_ospi_get_status	4
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:198:5:lx_stm32_ospi_get_info	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:224:5:lx_stm32_ospi_read	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:287:5:lx_stm32_ospi_write	9
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:402:5:lx_stm32_ospi_erase	5
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:476:5:lx_stm32_ospi_is_block_erased	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:493:7:lx_ospi_driver_system_error	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:509:16:ospi_memory_reset	5
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:578:16:ospi_set_write_enable	3
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:623:16:ospi_auto_polling_ready	5
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:687:16:ospi_set_octal_mode	15
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:855:6:HAL_OSPI_RxCpltCallback	1
+D:/Users/User/STMCubeIDE/Packs/ITTIA_DB/I-CUBE-ITTIADB/8.9.0/Projects/B-U585I-IOT02A/Demonstrations/ITTIA_Fx_NoR_Sensor_Fusion/LevelX/Target/lx_stm32_ospi_driver_glue.c:873:6:HAL_OSPI_TxCpltCallback	1

@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.3.2.2. Create a Streaming Pipeline &#8212; ITTIA DB IoT Embedded Database Manual</title>
+    <link rel="stylesheet" href="../../../_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="../../../_static/agogo.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_tabs/tabs.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/ittia.css" />
+    <script id="documentation_options" data-url_root="../../../" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="5.3.2.3. Process the Continuous Query Pipeline" href="process.html" />
+    <link rel="prev" title="5.3.2.1. Set up a Stream Processing Environment" href="environment.html" /> 
+  </head><body>
+    <div class="header-wrapper" role="banner">
+      <div class="header">
+          <p class="logo"><a href="../../../index.html">
+            <img class="logo" src="../../../_static/logo.png" alt="Logo"/>
+          </a></p>
+        <div class="headertitle"><a
+          href="../../../index.html">ITTIA DB IoT Embedded Database Manual</a></div>
+        <div class="rel" role="navigation" aria-label="related navigation">
+          <a href="environment.html" title="5.3.2.1. Set up a Stream Processing Environment"
+             accesskey="P">previous</a>
+           |
+          <a href="process.html" title="5.3.2.3. Process the Continuous Query Pipeline"
+             accesskey="N">next</a>
+           |
+          <a href="../../../contents.html">Contents</a>
+           |
+          <a href="../../../../c-api-reference/index.html">C API</a>
+           |
+          <a href="../../../../cpp-api-reference/index.html">C++ API</a>
+        </div>
+       </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="content">
+        <div class="document">
+            
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="create-a-streaming-pipeline">
+<h1><span class="section-number">5.3.2.2. </span>Create a Streaming Pipeline<a class="headerlink" href="#create-a-streaming-pipeline" title="Permalink to this headline">¶</a></h1>
+<p>An IoT Stream receives data from one or more data sources. They must be
+registered in the streaming environment. The following example demonstrates
+how to set up the stream environment shown below.</p>
+<div class="align-center figure align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/stream_simple_ex.png"><img alt="ITTIA IoT Stream Environment" src="../../../_images/stream_simple_ex.png" style="width: 80.0%;" /></a>
+<p class="caption"><span class="caption-number">Figure 5.1: </span><span class="caption-text">ITTIA IoT Stream Processing Environment</span><a class="headerlink" href="#id1" title="Permalink to this image">¶</a></p>
+</div>
+<p>A stream with four fields is shown below: a sensor ID number, a sensor type
+attribute, a sample timestamp, and a sample value.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span> <span class="cpf">&lt;ittia/db/db_stream.h&gt;</span><span class="cp"></span>
+
+<span class="c1">// Define fields for each sensor data record</span>
+<span class="k">enum</span> <span class="p">{</span>
+    <span class="n">kSensorId</span><span class="p">,</span>
+    <span class="n">kSensorType</span><span class="p">,</span>
+    <span class="n">kSampleTime</span><span class="p">,</span>
+    <span class="n">kSampleValue</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">static</span> <span class="k">const</span> <span class="n">db_fielddef_t</span> <span class="n">fields</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">{</span> <span class="n">kSensorId</span><span class="p">,</span> <span class="s">&quot;sensor_id&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_UINT64</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="n">kSensorType</span><span class="p">,</span> <span class="s">&quot;sensor_type&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_UINT64</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="n">kSampleTime</span><span class="p">,</span> <span class="s">&quot;sample_time&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_TIMESTAMP</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="n">kSampleValue</span><span class="p">,</span> <span class="s">&quot;sample_value&quot;</span><span class="p">,</span> <span class="n">DB_COLTYPE_FLOAT64</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">DB_NOT_NULL</span><span class="p">,</span> <span class="nb">NULL</span><span class="p">,</span> <span class="mi">0</span> <span class="p">},</span>
+<span class="p">};</span>
+
+<span class="k">static</span> <span class="kt">size_t</span> <span class="n">nfields</span> <span class="o">=</span> <span class="n">DB_ARRAY_DIM</span><span class="p">(</span><span class="n">fields</span><span class="p">);</span>
+
+<span class="n">dbstatus_t</span> <span class="n">status</span><span class="p">;</span>
+<span class="n">db_stream_graph_t</span> <span class="n">graph</span><span class="p">;</span>
+<span class="k">static</span> <span class="kt">int32_t</span> <span class="n">buffer</span><span class="p">[</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">];</span>
+<span class="n">db_stream_node_t</span> <span class="n">s0</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">;</span>
+<span class="kt">int32_t</span> <span class="n">row_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_graph</span><span class="p">(</span><span class="o">&amp;</span><span class="n">graph</span><span class="p">,</span> <span class="n">buffer</span><span class="p">,</span> <span class="k">sizeof</span> <span class="n">buffer</span><span class="p">);</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">))</span> <span class="p">{</span>
+    <span class="cm">/* Create input node */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_row_input</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s0</span><span class="p">,</span> <span class="n">graph</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">nfields</span><span class="p">,</span> <span class="n">kSampleTime</span><span class="p">,</span> <span class="mi">-1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">)){</span>
+    <span class="cm">/* Create filter node with equality operation */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_filter_uint64</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s1</span><span class="p">,</span> <span class="n">s0</span><span class="p">,</span> <span class="n">kSensorId</span><span class="p">,</span> <span class="n">DB_SEEK_EQUAL</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="n">DB_SUCCESS</span><span class="p">(</span><span class="n">status</span><span class="p">)){</span>
+    <span class="cm">/* Create output node */</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">db_stream_create_row_output</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s2</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">process_filtered_sensor_data</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">row_count</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><em>See</em> <a class="reference internal" href="operations.html#api-iot-stream-operations"><span class="std std-numref">5.3.2.4. Streaming Operations</span></a> <em>for additional
+operations to perform.</em></p>
+</div>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div class="sidebar">
+          
+          <h3>Database Manual</h3>
+          <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../general-information/index.html">1. General Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation/index.html">2. Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorial/index.html">3. Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../storage-engines/index.html">4. Database Engines</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">5. APIs &amp; Drivers</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../introduction.html">5.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../native-development/index.html">5.2. Building C and C++ API Programs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">5.3. ITTIA DB IoT C API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../c.html">5.3.1. Time Series Storage C API</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">5.3.2. IoT Stream Embedded C API</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="environment.html">5.3.2.1. Set up a Stream Processing Environment</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">5.3.2.2. Create a Streaming Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="process.html">5.3.2.3. Process the Continuous Query Pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="operations.html">5.3.2.4. Additional Streaming Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="stream-to-table.html">5.3.2.5. Stream to Table Connectivity</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../c/index.html">5.4. ITTIA DB SQL C API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cpp/index.html">5.5. ITTIA DB SQL C++ API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-types/index.html">6. Data Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/index.html">7. Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../errors.html">8. Error Codes</a></li>
+</ul>
+
+          <div role="search">
+            <h3 style="margin-top: 1.5em;">Search</h3>
+            <form class="search" action="../../../search.html" method="get">
+                <input type="text" name="q" />
+                <input type="submit" value="Go" />
+            </form>
+          </div>
+
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+    <div class="footer-wrapper">
+      <div class="footer">
+        <div class="left">
+          <div role="navigation" aria-label="related navigaton">
+            <a href="environment.html" title="5.3.2.1. Set up a Stream Processing Environment"
+              >previous</a> |
+            <a href="process.html" title="5.3.2.3. Process the Continuous Query Pipeline"
+              >next</a>
+          </div>
+          <div role="note" aria-label="source link">
+          </div>
+        </div>
+
+        <div class="right">
+          
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2022, ITTIA L.L.C..
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 3.4.3.
+    </div>
+        </div>
+        <div class="clearer"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
